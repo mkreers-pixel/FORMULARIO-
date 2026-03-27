@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoría de Procesos - MKreers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #028090 0%, #00A896 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #028090 0%, #00A896 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 6px;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: #02C39A;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            color: #028090;
+            font-size: 24px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #02C39A;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #ff4444;
+            margin-left: 3px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #028090;
+            box-shadow: 0 0 0 3px rgba(2, 128, 144, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .task-list {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .task-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 4px solid #028090;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .task-number {
+            background: #028090;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .remove-task {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.3s;
+        }
+
+        .remove-task:hover {
+            background: #cc0000;
+        }
+
+        .add-task-btn {
+            background: #02C39A;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .add-task-btn:hover {
+            background: #029d7f;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: #028090;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #016c7a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(2, 128, 144, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            color: #02C39A;
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            color: #028090;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .email-info {
+            background: #f0f9ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #028090;
+        }
+
+        .email-info strong {
+            color: #028090;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .info-box {
+            background: #e8f5f7;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #02C39A;
+        }
+
+        .info-box p {
+            color: #028090;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .radio-group,
+            .checkbox-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Auditoría de Procesos para Automatización</h1>
+            <p>Completa este formulario para identificar oportunidades de automatización en tus procesos</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <form id="auditForm">
+            <div class="content">
+                <!-- SECCIÓN 1: Datos del Cliente y Puesto -->
+                <div class="section active" data-section="1">
+                    <h2 class="section-title">📋 Información General</h2>
+                    <p class="section-subtitle">Cuéntanos sobre tu puesto y empresa</p>
+
+                    <div class="form-group">
+                        <label>Nombre completo <span class="required">*</span></label>
+                        <input type="text" name="nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Empresa / Organización <span class="required">*</span></label>
+                        <input type="text" name="empresa" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>País <span class="required">*</span></label>
+                        <select name="pais" required>
+                            <option value="">Selecciona tu país</option>
+                            <option value="Argentina">Argentina</option>
+                            <option value="México">México</option>
+                            <option value="Colombia">Colombia</option>
+                            <option value="Chile">Chile</option>
+                            <option value="Perú">Perú</option>
+                            <option value="Uruguay">Uruguay</option>
+                            <option value="Estados Unidos">Estados Unidos</option>
+                            <option value="España">España</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                        <p class="help-text">Esto nos ayuda a definir la moneda para tu propuesta</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Puesto / Rol <span class="required">*</span></label>
+                        <input type="text" name="puesto" required placeholder="Ej: Analista de Ventas">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Área o Departamento <span class="required">*</span></label>
+                        <input type="text" name="area" required placeholder="Ej: Comercial">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Años en este puesto <span class="required">*</span></label>
+                        <input type="number" name="anios" required min="0" step="0.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Cuántas personas tienen el mismo rol en la empresa? <span class="required">*</span></label>
+                        <input type="number" name="personas_rol" required min="1">
+                        <p class="help-text">Esto nos ayuda a calcular el impacto total del ahorro</p>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-primary" onclick="nextSection()">Continuar →</button>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 2: Tareas Diarias -->
+                <div class="section" data-section="2">
+                    <h2 class="section-title">⚙️ Inventario de Tareas Diarias</h2>
+                    <p class="section-subtitle">Describe las tareas que realizas habitualmente. Cuanto más detallado, mejor será el análisis.</p>
+
+                    <div class="info-box">
+                        <p><strong>💡 Tip:</strong> Incluye tanto tareas frecuentes como ocasionales. Nos interesan especialmente las repetitivas o que consumen mucho tiempo.</p>
+                    </div>
+
+                    <div id="taskContainer">
+                        <!-- Las tareas se agregarán dinámicamente aquí -->
+                    </div>
+
+                    <button type="button" class="add-task-btn" onclick="addTask()">+ Agregar Tarea</button>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="prevSection()">← Atrás</button>
+                        <button type="button" class="btn btn-primary" onclick="nextSection()">Continuar →</button>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 3: Puntos de Dolor -->
+                <div class="section" data-section="3">
+                    <h2 class="section-title">😓 Puntos de Dolor</h2>
+                    <p class="section-subtitle">Ayúdanos a identificar qué te genera más frustración en tu día a día</p>
+
+                    <div class="form-group">
+                        <label>¿Qué tareas consideras más tediosas o repetitivas? <span class="required">*</span></label>
+                        <textarea name="tareas_tediosas" required placeholder="Describe las tareas que te resultan más aburridas o monótonas..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿En qué actividades sientes que pierdes más tiempo? <span class="required">*</span></label>
+                        <textarea name="tiempo_perdido" required placeholder="Menciona las actividades que consumen demasiado tiempo sin agregar mucho valor..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Has pensado en alguna mejora que quisieras implementar?</label>
+                        <textarea name="mejoras_deseadas" placeholder="Si ya tenés ideas de cómo optimizar algo, compartílas acá..."></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="prevSection()">← Atrás</button>
+                        <button type="button" class="btn btn-primary" onclick="nextSection()">Continuar →</button>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 4: Contexto Tecnológico -->
+                <div class="section" data-section="4">
+                    <h2 class="section-title">💻 Contexto Tecnológico</h2>
+                    <p class="section-subtitle">Conocer tus herramientas actuales nos ayuda a diseñar mejor las automatizaciones</p>
+
+                    <div class="form-group">
+                        <label>¿Qué sistemas o software usas actualmente? <span class="required">*</span></label>
+                        <textarea name="sistemas_actuales" required placeholder="Ej: Salesforce CRM, Excel, Gmail, sistema ERP propio, Monday, etc."></textarea>
+                        <p class="help-text">Incluye CRM, ERP, herramientas de productividad, email, etc.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Tienen acceso a herramientas de automatización?</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="herramientas" value="Power Automate">
+                                <label>Power Automate</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="herramientas" value="Zapier">
+                                <label>Zapier</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="herramientas" value="Make">
+                                <label>Make (Integromat)</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="herramientas" value="Ninguna">
+                                <label>Ninguna</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="herramientas" value="Otra">
+                                <label>Otra</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nivel de comodidad con tecnología <span class="required">*</span></label>
+                        <select name="nivel_tech" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="1">1 - Básico (solo uso lo esencial)</option>
+                            <option value="2">2 - Principiante</option>
+                            <option value="3">3 - Intermedio (me manejo bien)</option>
+                            <option value="4">4 - Avanzado</option>
+                            <option value="5">5 - Experto (programación, automatizaciones)</option>
+                        </select>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="prevSection()">← Atrás</button>
+                        <button type="button" class="btn btn-primary" onclick="submitForm()">Enviar Auditoría ✓</button>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 5: Confirmación -->
+                <div class="section" data-section="5">
+                    <div class="success-message">
+                        <div class="success-icon">✅</div>
+                        <h2>¡Auditoría Enviada Exitosamente!</h2>
+                        <p>Gracias por completar el formulario de auditoría de procesos.</p>
+                        <p>Hemos recibido tu información y la analizaremos para identificar las mejores oportunidades de automatización.</p>
+                        
+                        <div class="email-info">
+                            <p><strong>📧 Confirmación enviada a:</strong> <span id="userEmail"></span></p>
+                            <p style="margin-top: 10px;">Recibirás nuestra propuesta personalizada en un plazo de 2-3 días hábiles.</p>
+                        </div>
+
+                        <p style="margin-top: 30px; color: #999; font-size: 14px;">Si tenés alguna consulta, contactanos a <strong>contacto@mkreers.com</strong></p>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 4;
+        let taskCount = 0;
+
+        // Inicializar con 1 tarea
+        window.onload = function() {
+            addTask();
+        };
+
+        function updateProgress() {
+            const progress = (currentSection / totalSections) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function showSection(sectionNumber) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${sectionNumber}"]`).classList.add('active');
+            currentSection = sectionNumber;
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        function nextSection() {
+            if (validateCurrentSection()) {
+                if (currentSection < totalSections) {
+                    showSection(currentSection + 1);
+                }
+            }
+        }
+
+        function prevSection() {
+            if (currentSection > 1) {
+                showSection(currentSection - 1);
+            }
+        }
+
+        function validateCurrentSection() {
+            const currentSectionElement = document.querySelector(`[data-section="${currentSection}"]`);
+            const requiredFields = currentSectionElement.querySelectorAll('[required]');
+            
+            for (let field of requiredFields) {
+                if (!field.value.trim()) {
+                    field.focus();
+                    alert('Por favor, completa todos los campos obligatorios (*)');
+                    return false;
+                }
+            }
+
+            if (currentSection === 2 && taskCount === 0) {
+                alert('Agrega al menos una tarea antes de continuar');
+                return false;
+            }
+
+            return true;
+        }
+
+        function addTask() {
+            taskCount++;
+            const taskHTML = `
+                <div class="task-item" data-task="${taskCount}">
+                    <div class="task-header">
+                        <div class="task-number">${taskCount}</div>
+                        <button type="button" class="remove-task" onclick="removeTask(${taskCount})">✕ Eliminar</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nombre de la tarea <span class="required">*</span></label>
+                        <input type="text" name="tarea_${taskCount}_nombre" required placeholder="Ej: Consolidar reportes de ventas">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Frecuencia <span class="required">*</span></label>
+                        <select name="tarea_${taskCount}_frecuencia" required>
+                            <option value="">Selecciona frecuencia</option>
+                            <option value="varias_veces_dia">Varias veces al día</option>
+                            <option value="diaria">Diaria</option>
+                            <option value="semanal">Semanal</option>
+                            <option value="mensual">Mensual</option>
+                            <option value="ocasional">Ocasional</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tiempo promedio por ejecución (minutos) <span class="required">*</span></label>
+                        <input type="number" name="tarea_${taskCount}_tiempo" required min="1" placeholder="Ej: 45">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Herramientas usadas <span class="required">*</span></label>
+                        <input type="text" name="tarea_${taskCount}_herramientas" required placeholder="Ej: Excel, CRM Salesforce, Email">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nivel de repetitividad (1=muy variable, 5=siempre igual) <span class="required">*</span></label>
+                        <select name="tarea_${taskCount}_repetitividad" required>
+                            <option value="">Selecciona nivel</option>
+                            <option value="1">1 - Muy variable</option>
+                            <option value="2">2 - Variable</option>
+                            <option value="3">3 - Normal</option>
+                            <option value="4">4 - Muy similar</option>
+                            <option value="5">5 - Siempre igual</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Requiere criterio humano complejo? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="tarea_${taskCount}_criterio" value="si" required>
+                                <label>Sí</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tarea_${taskCount}_criterio" value="a_veces" required>
+                                <label>A veces</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tarea_${taskCount}_criterio" value="no" required>
+                                <label>No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Involucra datos digitales? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="tarea_${taskCount}_digital" value="si" required>
+                                <label>Sí</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tarea_${taskCount}_digital" value="no" required>
+                                <label>No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Hay errores frecuentes? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="tarea_${taskCount}_errores" value="si" required>
+                                <label>Sí</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tarea_${taskCount}_errores" value="no" required>
+                                <label>No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Si hay errores, descríbelos brevemente</label>
+                        <textarea name="tarea_${taskCount}_desc_errores" placeholder="Ej: A veces se copia mal la información entre sistemas"></textarea>
+                    </div>
+                </div>
+            `;
+            document.getElementById('taskContainer').insertAdjacentHTML('beforeend', taskHTML);
+        }
+
+        function removeTask(taskId) {
+            const taskElement = document.querySelector(`[data-task="${taskId}"]`);
+            if (taskElement) {
+                taskElement.remove();
+                taskCount--;
+                renumberTasks();
+            }
+        }
+
+        function renumberTasks() {
+            const tasks = document.querySelectorAll('.task-item');
+            tasks.forEach((task, index) => {
+                const number = index + 1;
+                task.querySelector('.task-number').textContent = number;
+            });
+        }
+
+        function submitForm() {
+            if (!validateCurrentSection()) {
+                return;
+            }
+
+            const formData = new FormData(document.getElementById('auditForm'));
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+
+            // Formatear el email
+            const emailBody = formatEmailBody(data);
+            
+            // Guardar email del usuario
+            document.getElementById('userEmail').textContent = data.email;
+
+            // Enviar email (usando formsubmit.co - servicio gratuito)
+            sendEmail(data.email, data.nombre, emailBody);
+
+            showSection(5);
+        }
+
+        function formatEmailBody(data) {
+            let body = `
+==============================================
+AUDITORÍA DE PROCESOS PARA AUTOMATIZACIÓN
+==============================================
+
+INFORMACIÓN GENERAL
+--------------------
+Nombre: ${data.nombre}
+Email: ${data.email}
+Empresa: ${data.empresa}
+País: ${data.pais}
+Puesto: ${data.puesto}
+Área: ${data.area}
+Años en el puesto: ${data.anios}
+Personas con el mismo rol: ${data.personas_rol}
+
+TAREAS DIARIAS
+--------------
+`;
+
+            // Agregar todas las tareas
+            let tareaNum = 1;
+            while (data[`tarea_${tareaNum}_nombre`]) {
+                body += `
+TAREA ${tareaNum}: ${data[`tarea_${tareaNum}_nombre`]}
+- Frecuencia: ${data[`tarea_${tareaNum}_frecuencia`]}
+- Tiempo promedio: ${data[`tarea_${tareaNum}_tiempo`]} minutos
+- Herramientas: ${data[`tarea_${tareaNum}_herramientas`]}
+- Repetitividad: ${data[`tarea_${tareaNum}_repetitividad`]}/5
+- Requiere criterio humano: ${data[`tarea_${tareaNum}_criterio`]}
+- Involucra datos digitales: ${data[`tarea_${tareaNum}_digital`]}
+- Errores frecuentes: ${data[`tarea_${tareaNum}_errores`]}
+- Descripción errores: ${data[`tarea_${tareaNum}_desc_errores`] || 'N/A'}
+`;
+                tareaNum++;
+            }
+
+            body += `
+PUNTOS DE DOLOR
+---------------
+Tareas más tediosas: ${data.tareas_tediosas}
+
+Tiempo perdido en: ${data.tiempo_perdido}
+
+Mejoras deseadas: ${data.mejoras_deseadas || 'No especificadas'}
+
+CONTEXTO TECNOLÓGICO
+--------------------
+Sistemas actuales: ${data.sistemas_actuales}
+
+Herramientas de automatización: ${Array.isArray(data.herramientas) ? data.herramientas.join(', ') : data.herramientas || 'Ninguna'}
+
+Nivel tecnológico: ${data.nivel_tech}/5
+
+==============================================
+Formulario enviado el: ${new Date().toLocaleString('es-AR')}
+==============================================
+            `;
+
+            return body;
+        }
+
+        function sendEmail(clientEmail, clientName, emailBody) {
+            // Crear formulario oculto para enviar via FormSubmit
+            const form = document.createElement('form');
+            form.action = 'https://formsubmit.co/contacto@mkreers.com'; // Cambiar por tu email
+            form.method = 'POST';
+            form.style.display = 'none';
+
+            // Agregar campos
+            const fields = {
+                '_subject': `Nueva Auditoría de Procesos - ${clientName}`,
+                '_cc': clientEmail,
+                '_captcha': 'false',
+                '_template': 'box',
+                'mensaje': emailBody
+            };
+
+            for (let key in fields) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = key;
+                input.value = fields[key];
+                form.appendChild(input);
+            }
+
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        // Inicializar
+        updateProgress();
+    </script>
+</body>
+</html>

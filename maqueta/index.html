@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucid Touch · Maqueta</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=VT323&family=Quicksand:wght@500;700&family=Pacifico&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--a:#f4a8c7;--a2:#c9c6f5;--bg:#fff6fa;--ink:#5b4a55;--f:'Quicksand',sans-serif}
+:root[data-t=lila]{--a:#b9a7f0;--a2:#f4a8c7;--bg:#f6f3ff}
+:root[data-t=menta]{--a:#8fd8c0;--a2:#c9c6f5;--bg:#f1fcf8}
+:root[data-t=negro]{--a:#e7a3ff;--a2:#8fd8f0;--bg:#1f1a26;--ink:#f2e9f7}
+*{box-sizing:border-box}body{margin:0;background:#e9e1e8;font-family:var(--f);color:var(--ink)}
+#app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);background-image:radial-gradient(#0000001a 1px,transparent 1px);background-size:14px 14px;padding:0 16px 90px;position:relative}
+header{text-align:center;padding:22px 0 8px}
+.logo{font-family:'Playfair Display',serif;font-style:italic;font-size:34px;margin:0;line-height:1}
+.logo small{display:block;font-family:'VT323';font-style:normal;font-size:17px;letter-spacing:2px;opacity:.7}
+.card{background:#ffffffcc;color:#5b4a55;border-radius:22px;padding:14px;margin:12px 0;box-shadow:0 6px 22px #f4a8c744;border:1px solid #fff}
+h2{font-family:'VT323';font-size:26px;margin:0 0 8px;color:var(--ink);letter-spacing:1px}
+h2 span{background:var(--a);padding:0 8px;border-radius:6px;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--a);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:#5b4a55}
+.chip.on{background:var(--a);color:#fff}
+.nails{display:flex;justify-content:center;gap:6px;padding:10px 0;background:linear-gradient(180deg,#fff,#fde7f1);border-radius:16px}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #0002;cursor:pointer}
+.sw.on{box-shadow:0 0 0 3px var(--a)}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;font-size:11px}
+select{width:100%;padding:6px;border-radius:10px;border:2px solid var(--a2);background:#fff;font:inherit}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #0001;font-size:14px}
+.row input[type=number]{width:90px;padding:5px;border-radius:8px;border:2px solid var(--a2);font:inherit}
+.total{font-family:'VT323';font-size:38px;text-align:center}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:13px;font:700 16px var(--f);background:linear-gradient(90deg,var(--a),var(--a2));color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+.btn.wa{background:#25d366}.btn.sm{width:auto;display:inline-block;padding:8px 14px;font-size:13px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;background:#fffd;backdrop-filter:blur(10px);border-top:1px solid #0001;padding:6px 4px 10px}
+nav button{flex:1;border:0;background:none;font:600 11px var(--f);color:#5b4a55;cursor:pointer;opacity:.55}
+nav button b{display:block;font-size:20px}nav button.on{opacity:1;color:#d1578f}
+.screen{display:none}.screen.on{display:block}
+.board{columns:2;gap:8px}.tile{break-inside:avoid;margin-bottom:8px;border-radius:14px;overflow:hidden;position:relative;color:#fff;font-size:12px;padding:10px;min-height:70px;cursor:grab}
+.tile.t2{min-height:120px}.tile.t3{min-height:90px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--a2);color:#fff}
+.note{font-size:12px;opacity:.7}
+.ai{background:linear-gradient(135deg,#fff,#f6e9ff);border:2px dashed var(--a)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stat div{background:#fff;border-radius:14px;padding:8px;color:#5b4a55}.stat b{font:30px VT323;display:block}
+</style></head><body>
+<div id="app">
+<header><h1 class="logo">Lucid Touch<small>✦ press on · estudio de uñas ✦</small></h1></header>
+
+<!-- PEDIDO -->
+<section class="screen on" id="s-pedido">
+ <div class="card"><h2>1· <span>forma</span></h2><div class="chips" id="shapes"></div></div>
+ <div class="card"><h2>2· <span>tu diseño</span></h2>
+  <input type="file" id="file" accept="image/*" style="display:none">
+  <button class="btn sm" onclick="file.click()">📎 Subir foto de referencia</button>
+  <img id="ref" style="display:none;width:100%;border-radius:14px;margin-top:8px">
+  <p class="note" id="aiMsg">La IA va a detectar qué lleva el diseño y a calcular el precio. (Acá es simulado.)</p>
+ </div>
+ <div class="card"><h2>3· <span>mirá cómo queda</span></h2>
+  <div class="nails" id="preview"></div>
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:10px" id="colors"></div>
+ </div>
+ <div class="card"><h2>4· <span>sumá o sacá</span></h2><div id="extras"></div>
+  <p class="note">Tocá para quitar o agregar. El precio y la imagen se actualizan.</p></div>
+ <div class="card"><h2>5· <span>tus medidas</span></h2>
+  <p class="note">Mano izquierda · derecha (talles 0–9)</p><div id="sizes"></div></div>
+ <div class="card"><h2>6· <span>entrega</span></h2>
+  <input type="date" id="date" style="width:100%;padding:8px;border-radius:10px;border:2px solid var(--a2);font:inherit">
+  <p class="note">Reservá con seña del 50% · Transferencia antes de hacer las uñas.</p></div>
+ <div class="card"><div class="total" id="total"></div><p class="note" style="text-align:center">Precio estimado, tu diseñadora lo confirma por WhatsApp</p>
+  <a class="btn wa" id="buy" target="_blank">💬 Comprar por WhatsApp</a></div>
+</section>
+
+<!-- INSPO -->
+<section class="screen" id="s-inspo">
+ <div class="card"><h2>✧ <span>mis inspos</span></h2>
+  <p class="note">Pegá links o fotos y armá tu collage. Arrastrá para ordenar.</p>
+  <button class="btn sm" onclick="addTile()">＋ Agregar link</button>
+  <button class="btn sm" style="background:#b9a7f0" onclick="gen()">✨ Crear diseño con IA</button></div>
+ <div class="board" id="board"></div>
+ <div class="card ai" id="genBox" style="display:none"><h2>✨ <span>diseño sugerido</span></h2>
+  <div class="nails" id="genPrev"></div><p class="note">Basado en tu collage: rosa pastel, moños y brillo. ¿Lo pedimos?</p>
+  <button class="btn" onclick="useGen()">Usar este diseño</button></div>
+</section>
+
+<!-- CUENTA -->
+<section class="screen" id="s-cuenta">
+ <div class="card"><h2>🎀 <span>hola, Sofi</span></h2><p class="note">Tu panel es tuyo. Personalizalo.</p>
+  <div class="chips"><button class="chip on" data-t="rosa">rosa</button><button class="chip" data-t="lila">lila</button><button class="chip" data-t="menta">menta</button><button class="chip" data-t="negro">noche</button></div>
+  <p class="note">Tipografía</p>
+  <div class="chips"><button class="chip" data-f="'Quicksand'">suave</button><button class="chip" data-f="'VT323'">pixel</button><button class="chip" data-f="'Pacifico'">cursiva</button><button class="chip" data-f="'Orbitron'">y2k</button></div></div>
+ <div class="card"><h2>🧾 <span>mis pedidos</span></h2>
+  <div class="row"><span>#012 · Almendra french + piedritas<br><span class="note">12 mar</span></span><span class="pill">entregado</span></div>
+  <div class="row"><span>#018 · Coffin cromo + cadenas<br><span class="note">29 may</span></span><span class="pill">entregado</span></div>
+  <div class="row"><span>#025 · Cuadrada lisa rosa<br><span class="note">en proceso</span></span><span class="pill" style="background:var(--a)">haciéndose</span></div>
+  <button class="btn sm" style="margin-top:8px">↻ Repetir un pedido</button></div>
+</section>
+
+<!-- ADMIN -->
+<section class="screen" id="s-admin">
+ <div class="card"><h2>👑 <span>panel admin</span></h2>
+  <div class="stat"><div><b>7</b>pedidos nuevos</div><div><b>43</b>clientas</div><div><b>$312k</b>este mes</div></div></div>
+ <div class="card"><h2>📋 <span>pedidos</span></h2>
+  <div class="row"><span>Cami · coffin cromo<br><span class="note">entrega 05/12 · $24.500</span></span><select style="width:110px"><option>nuevo</option><option>seña ok</option><option>haciendo</option><option>enviado</option></select></div>
+  <div class="row"><span>Mica · almendra french<br><span class="note">entrega 08/12 · $19.000</span></span><select style="width:110px"><option>seña ok</option><option>nuevo</option><option>haciendo</option><option>enviado</option></select></div></div>
+ <div class="card"><h2>💸 <span>lista de precios</span></h2>
+  <p class="note">Cambiá un precio y la app de las clientas se actualiza.</p><div id="prices"></div>
+  <button class="btn sm" style="margin-top:8px" onclick="addItem()">＋ Agregar ítem</button></div>
+</section>
+
+<nav id="nav">
+ <button class="on" data-s="pedido"><b>💅</b>Pedido</button>
+ <button data-s="inspo"><b>🖼️</b>Inspo</button>
+ <button data-s="cuenta"><b>🎀</b>Mi cuenta</button>
+ <button data-s="admin"><b>👑</b>Admin</button>
+</nav>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const SHAPES={cuadrada:"M6 58V10Q6 4 12 4H28Q34 4 34 10V58Z",redonda:"M6 58V22Q6 4 20 4Q34 4 34 22V58Z",almendra:"M6 58V30Q8 14 20 3Q32 14 34 30V58Z",coffin:"M6 58V24L12 4H28L34 24V58Z",stiletto:"M6 58V34Q10 16 20 0Q30 16 34 34V58Z"};
+let prices=[ // ejemplo de precios en ARS, editables
+ {id:'base',n:'Base lisa (set 10 uñas)',p:12000,fixed:1},
+ {id:'french',n:'French / degradé',p:3000},
+ {id:'chrome',n:'Efecto cromo / ojo de gato',p:3500},
+ {id:'art',n:'Nail art dibujado a mano',p:4000},
+ {id:'stones',n:'Piedritas pequeñas',p:2000},
+ {id:'chains',n:'Cadenas',p:3500},
+ {id:'big',n:'Apliques grandes 3D (moños, charms)',p:5000},
+ {id:'custom',n:'Diseño personalizado',p:6000}];
+const st={shape:'almendra',color:'#f6b8d1',on:new Set(['stones']),size:[...'4,3,4,5,6,4,3,4,5,6'.split(',')]};
+const COLORS=['#f6b8d1','#fff','#c9c6f5','#e8d0b8','#d94f7a','#2b2430'];
+const fmt=n=>'$'+n.toLocaleString('es-AR');
+
+function nailSVG(i,shape,col,on){
+ const id='c'+Math.random().toString(36).slice(2,7), d=SHAPES[shape];
+ let g='';
+ if(on.has('chrome'))g+=`<rect width="40" height="60" fill="url(#chr)" opacity=".65"/>`;
+ if(on.has('french'))g+=`<rect x="0" y="0" width="40" height="16" fill="#fff" opacity=".92"/>`;
+ if(on.has('art'))g+=`<path d="M12 40q4-10 8 0t8-6" stroke="#fff" stroke-width="2" fill="none"/>`;
+ g+=`<ellipse cx="14" cy="24" rx="3" ry="9" fill="#fff" opacity=".35"/>`;
+ let x='';
+ if(on.has('stones'))x+=`<circle cx="20" cy="46" r="1.8" fill="#fff" stroke="#c9c6f5"/><circle cx="14" cy="42" r="1.3" fill="#fff"/><circle cx="26" cy="43" r="1.3" fill="#fff"/>`;
+ if(on.has('chains'))x+=`<path d="M4 30Q20 44 36 30" stroke="#c9a24a" stroke-width="1.6" fill="none" stroke-dasharray="2 1.5"/>`;
+ if(on.has('big'))x+=`<path d="M20 20l2.4 4.8 5.2.8-3.8 3.7.9 5.2-4.7-2.5-4.7 2.5.9-5.2-3.8-3.7 5.2-.8z" fill="#fff" stroke="#e58bb0"/>`;
+ if(on.has('custom'))x+=`<text x="20" y="53" font-size="6" text-anchor="middle" fill="#fff">✦</text>`;
+ return `<svg viewBox="0 0 40 60" width="58"><defs><linearGradient id="chr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b8b8d8"/><stop offset="1" stop-color="#fff"/></linearGradient><clipPath id="${id}"><path d="${d}"/></clipPath></defs>
+ <path d="${d}" fill="${col}"/><g clip-path="url(#${id})">${g}</g>${x}<path d="${d}" fill="none" stroke="#0002"/></svg>`;
+}
+function drawNails(el,shape,col,on){el.innerHTML=[0,1,2,3,4].map(i=>`<div style="margin-top:${[14,6,0,6,18][i]}px">${nailSVG(i,shape,col,on)}</div>`).join('')}
+
+function render(){
+ $('#shapes').innerHTML=Object.keys(SHAPES).map(s=>`<button class="chip ${s==st.shape?'on':''}" data-shape="${s}"><svg viewBox="0 0 40 60" width="14" style="vertical-align:middle"><path d="${SHAPES[s]}" fill="currentColor"/></svg> ${s}</button>`).join('');
+ $('#colors').innerHTML=COLORS.map(c=>`<div class="sw ${c==st.color?'on':''}" style="background:${c}" data-c="${c}"></div>`).join('');
+ drawNails($('#preview'),st.shape,st.color,st.on);
+ $('#extras').innerHTML=prices.filter(p=>!p.fixed).map(p=>`<div class="row"><span>${p.n}</span><button class="chip ${st.on.has(p.id)?'on':''}" data-x="${p.id}">${st.on.has(p.id)?'✓ ':'＋ '}${fmt(p.p)}</button></div>`).join('');
+ const hand=h=>[0,1,2,3,4].map(i=>`<div>${['meñ','anu','med','ind','pul'][h?4-i:i]}<select data-sz="${h*5+i}">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<option ${st.size[h*5+i]==n?'selected':''}>${n}</option>`).join('')}</select></div>`).join('');
+ $('#sizes').innerHTML=`<div class="sizes">${hand(0)}</div><div style="height:8px"></div><div class="sizes">${hand(1)}</div>`;
+ $('#prices').innerHTML=prices.map((p,i)=>`<div class="row"><span>${p.n}</span><input type="number" value="${p.p}" data-p="${i}"></div>`).join('');
+ total();
+}
+function total(){
+ const t=prices.reduce((s,p)=>s+((p.fixed||st.on.has(p.id))?p.p:0),0);
+ $('#total').textContent=fmt(t);
+ const ex=prices.filter(p=>st.on.has(p.id)).map(p=>'• '+p.n).join('\n')||'• (liso)';
+ const msg=`Hola Lucid Touch! 💅 Quiero hacer un pedido:\n\nForma: ${st.shape}\nExtras:\n${ex}\nTalles: ${st.size.join('-')}\nEntrega: ${$('#date').value||'a coordinar'}\nTotal estimado: ${fmt(t)}`;
+ $('#buy').href='https://wa.me/5491176096066?text='+encodeURIComponent(msg);
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-shape],[data-c],[data-x],[data-t],[data-f],[data-s]');if(!t)return;
+ if(t.dataset.shape)st.shape=t.dataset.shape;
+ if(t.dataset.c)st.color=t.dataset.c;
+ if(t.dataset.x)st.on.has(t.dataset.x)?st.on.delete(t.dataset.x):st.on.add(t.dataset.x);
+ if(t.dataset.t){document.documentElement.dataset.t=t.dataset.t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b==t));return}
+ if(t.dataset.f){document.documentElement.style.setProperty('--f',t.dataset.f+',sans-serif');return}
+ if(t.dataset.s){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id=='s-'+t.dataset.s));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b==t));scrollTo(0,0);return}
+ render();
+});
+document.addEventListener('input',e=>{
+ if(e.target.dataset.p!=null){prices[e.target.dataset.p].p=+e.target.value||0;render2()}
+ if(e.target.dataset.sz!=null)st.size[e.target.dataset.sz]=e.target.value;
+ if(e.target.id=='date'||e.target.dataset.sz!=null)total();
+});
+function render2(){ // re-render sin perder foco del input de precios
+ $('#extras').innerHTML=prices.filter(p=>!p.fixed).map(p=>`<div class="row"><span>${p.n}</span><button class="chip ${st.on.has(p.id)?'on':''}" data-x="${p.id}">${st.on.has(p.id)?'✓ ':'＋ '}${fmt(p.p)}</button></div>`).join('');total()}
+function addItem(){const n=prompt('Nombre del ítem (ej: Cadena larga)');if(!n)return;const p=+prompt('Precio en $');prices.push({id:'x'+Date.now(),n,p:p||0});render()}
+// IA simulada
+file.onchange=()=>{const f=file.files[0];if(!f)return;ref.src=URL.createObjectURL(f);ref.style.display='block';aiMsg.textContent='🔎 Analizando diseño…';
+ setTimeout(()=>{st.on=new Set(['french','stones','big']);st.shape='coffin';aiMsg.innerHTML='✨ Detectado: <b>french + piedritas + 1 aplique grande</b>. Podés sacar o sumar abajo.';render()},1300)};
+// Inspo
+const tiles=[['#f6b8d1','moños 🎀',''],['#b9a7f0','chrome ✦','t2'],['#e8a0bf','french rosa','t3'],['#9fd6c8','jelly mint','']];
+function board(){$('#board').innerHTML=tiles.map(t=>`<div class="tile ${t[2]}" style="background:${t[0]}" draggable="true">${t[1]}</div>`).join('')}
+function addTile(){const u=prompt('Pegá un link o escribí una idea');if(u){tiles.push(['#d9a7e8',u.slice(0,30),'t3']);board()}}
+function gen(){genBox.style.display='block';drawNails(genPrev,'almendra','#f6b8d1',new Set(['french','big','stones']));genBox.scrollIntoView({behavior:'smooth'})}
+function useGen(){st.shape='almendra';st.color='#f6b8d1';st.on=new Set(['french','big','stones']);render();document.querySelector('[data-s=pedido]').click()}
+board();render();
+</script></body></html>

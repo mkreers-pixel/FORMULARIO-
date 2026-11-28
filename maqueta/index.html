@@ -7,187 +7,254 @@
 :root{--a:#f4a8c7;--a2:#c9c6f5;--bg:#fff6fa;--ink:#5b4a55;--f:'Quicksand',sans-serif}
 :root[data-t=lila]{--a:#b9a7f0;--a2:#f4a8c7;--bg:#f6f3ff}
 :root[data-t=menta]{--a:#8fd8c0;--a2:#c9c6f5;--bg:#f1fcf8}
-:root[data-t=negro]{--a:#e7a3ff;--a2:#8fd8f0;--bg:#1f1a26;--ink:#f2e9f7}
+:root[data-t=negro]{--a:#e7a3ff;--a2:#8fd8f0;--bg:#241d2c;--ink:#f2e9f7}
 *{box-sizing:border-box}body{margin:0;background:#e9e1e8;font-family:var(--f);color:var(--ink)}
-#app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);background-image:radial-gradient(#0000001a 1px,transparent 1px);background-size:14px 14px;padding:0 16px 90px;position:relative}
-header{text-align:center;padding:22px 0 8px}
-.logo{font-family:'Playfair Display',serif;font-style:italic;font-size:34px;margin:0;line-height:1}
-.logo small{display:block;font-family:'VT323';font-style:normal;font-size:17px;letter-spacing:2px;opacity:.7}
-.card{background:#ffffffcc;color:#5b4a55;border-radius:22px;padding:14px;margin:12px 0;box-shadow:0 6px 22px #f4a8c744;border:1px solid #fff}
-h2{font-family:'VT323';font-size:26px;margin:0 0 8px;color:var(--ink);letter-spacing:1px}
+@media(prefers-color-scheme:dark){body{background:#17121c}}
+#app{max-width:760px;margin:0 auto;min-height:100vh;background:var(--bg);background-image:radial-gradient(#0000001a 1px,transparent 1px);background-size:14px 14px;padding:0 16px 96px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px;gap:8px}
+.logo{font-family:'Playfair Display',serif;font-style:italic;font-size:26px;margin:0;line-height:1;cursor:pointer}
+.logo small{display:block;font-family:'VT323';font-style:normal;font-size:14px;letter-spacing:2px;opacity:.7}
+.card{background:#ffffffd9;color:#5b4a55;border-radius:22px;padding:14px;margin:12px 0;box-shadow:0 6px 22px #f4a8c744;border:1px solid #fff}
+h2{font-family:'VT323';font-size:26px;margin:0 0 8px;letter-spacing:1px;color:inherit}
 h2 span{background:var(--a);padding:0 8px;border-radius:6px;color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:2px solid var(--a);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:#5b4a55}
 .chip.on{background:var(--a);color:#fff}
-.nails{display:flex;justify-content:center;gap:6px;padding:10px 0;background:linear-gradient(180deg,#fff,#fde7f1);border-radius:16px}
-.sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #0002;cursor:pointer}
-.sw.on{box-shadow:0 0 0 3px var(--a)}
+.nails{padding:10px;background:linear-gradient(180deg,#fff,#fde7f1);border-radius:16px}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #0002;cursor:pointer}.sw.on{box-shadow:0 0 0 3px var(--a)}
 .sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;font-size:11px}
-select{width:100%;padding:6px;border-radius:10px;border:2px solid var(--a2);background:#fff;font:inherit}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #0001;font-size:14px}
-.row input[type=number]{width:90px;padding:5px;border-radius:8px;border:2px solid var(--a2);font:inherit}
-.total{font-family:'VT323';font-size:38px;text-align:center}
-.btn{display:block;width:100%;border:0;border-radius:999px;padding:13px;font:700 16px var(--f);background:linear-gradient(90deg,var(--a),var(--a2));color:#fff;cursor:pointer;text-align:center;text-decoration:none}
-.btn.wa{background:#25d366}.btn.sm{width:auto;display:inline-block;padding:8px 14px;font-size:13px}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;background:#fffd;backdrop-filter:blur(10px);border-top:1px solid #0001;padding:6px 4px 10px}
+input,select,textarea{width:100%;padding:9px;border-radius:12px;border:2px solid var(--a2);background:#fff;font:inherit;color:#5b4a55;margin:3px 0}
+input[type=checkbox]{width:auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #0001;font-size:14px}
+.row input,.row select{width:110px}
+.total{font-family:'VT323';font-size:40px;text-align:center}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:12px;font:700 15px var(--f);background:linear-gradient(90deg,var(--a),var(--a2));color:#fff;cursor:pointer;text-align:center;text-decoration:none;margin:6px 0}
+.btn.wa{background:#25d366}.btn.ghost{background:#fff;color:#5b4a55;border:2px solid var(--a)}.btn.red{background:#e86a8a}
+.btn.sm{width:auto;display:inline-block;padding:7px 13px;font-size:13px;margin:3px 3px 3px 0}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;background:#fffe;backdrop-filter:blur(10px);border-top:1px solid #0001;padding:6px 4px 10px;z-index:5}
 nav button{flex:1;border:0;background:none;font:600 11px var(--f);color:#5b4a55;cursor:pointer;opacity:.55}
 nav button b{display:block;font-size:20px}nav button.on{opacity:1;color:#d1578f}
-.screen{display:none}.screen.on{display:block}
-.board{columns:2;gap:8px}.tile{break-inside:avoid;margin-bottom:8px;border-radius:14px;overflow:hidden;position:relative;color:#fff;font-size:12px;padding:10px;min-height:70px;cursor:grab}
-.tile.t2{min-height:120px}.tile.t3{min-height:90px}
-.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--a2);color:#fff}
-.note{font-size:12px;opacity:.7}
-.ai{background:linear-gradient(135deg,#fff,#f6e9ff);border:2px dashed var(--a)}
-.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stat div{background:#fff;border-radius:14px;padding:8px;color:#5b4a55}.stat b{font:30px VT323;display:block}
+.note{font-size:12px;opacity:.75}.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;color:#fff;background:#b9a7f0;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.prod{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #0001;color:#5b4a55;position:relative}
+.prod .ph{height:120px;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:42px;background-size:cover;background-position:center}
+.prod div.t{padding:8px;font-size:13px}.prod b{font-size:15px}
+.badge{position:absolute;top:8px;left:8px;background:#e86a8a;color:#fff;border-radius:99px;font-size:11px;padding:2px 8px}
+.hero{text-align:center;padding:26px 10px;border-radius:26px;background:linear-gradient(160deg,#fff,#fbe4f0 60%,#e3e1fb);margin:10px 0;color:#5b4a55}
+.hero h1{font-family:'Playfair Display',serif;font-style:italic;font-size:34px;margin:0 0 6px}
+.promo{background:linear-gradient(90deg,#e86a8a,#b9a7f0);color:#fff;border-radius:16px;padding:10px;text-align:center;font-weight:700;margin:10px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:12px}.steps b{display:block;font-size:26px}
+.bar{height:9px;border-radius:9px;background:#0001;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2))}
+.bars .r{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}.bars .r span{width:105px;flex:none}.bars .bar{flex:1}.bars em{font-style:normal;width:22px;text-align:right}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;text-align:center}.kpi div{background:#fff;border-radius:14px;padding:8px}.kpi b{font:30px VT323;display:block}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.board{position:relative;min-height:440px;background:#ffffff80;border:2px dashed var(--a);border-radius:18px;overflow:auto;touch-action:pan-y}
+.ci{position:absolute;width:140px;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #0002;background:#fff;cursor:grab;touch-action:none;font-size:12px;color:#5b4a55}
+.ci img,.ci .ph{width:100%;height:110px;object-fit:cover;display:block;pointer-events:none}.ci .tx{padding:8px;word-break:break-word}
+.ci .x{position:absolute;top:3px;right:3px;background:#000a;color:#fff;border:0;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:12px;line-height:1;padding:0}
+.ci.sel{outline:3px solid var(--a)}
+.tl{border-left:2px solid var(--a);padding-left:10px;margin:6px 0 6px 4px;font-size:12px}.tl div{margin:4px 0}
+.mail{background:#fff;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:12px;border-left:4px solid var(--a)}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#5b4a55;color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;z-index:20;max-width:92%;box-shadow:0 6px 20px #0004}
+details{border-bottom:1px dashed #0002;padding:6px 0;font-size:14px}summary{cursor:pointer;font-weight:700}
+.demo{font-size:12px;background:#fff7d6;border-radius:12px;padding:8px;color:#6b5a1e}
 </style></head><body>
-<div id="app">
-<header><h1 class="logo">Lucid Touch<small>✦ press on · estudio de uñas ✦</small></h1></header>
-
-<!-- PEDIDO -->
-<section class="screen on" id="s-pedido">
- <div class="card"><h2>1· <span>forma</span></h2><div class="chips" id="shapes"></div></div>
- <div class="card"><h2>2· <span>tu diseño</span></h2>
-  <input type="file" id="file" accept="image/*" style="display:none">
-  <button class="btn sm" onclick="file.click()">📎 Subir foto de referencia</button>
-  <img id="ref" style="display:none;width:100%;border-radius:14px;margin-top:8px">
-  <p class="note" id="aiMsg">La IA va a detectar qué lleva el diseño y a calcular el precio. (Acá es simulado.)</p>
- </div>
- <div class="card"><h2>3· <span>mirá cómo queda</span></h2>
-  <div class="nails" id="preview"></div>
-  <div style="display:flex;gap:8px;justify-content:center;margin-top:10px" id="colors"></div>
- </div>
- <div class="card"><h2>4· <span>sumá o sacá</span></h2><div id="extras"></div>
-  <p class="note">Tocá para quitar o agregar. El precio y la imagen se actualizan.</p></div>
- <div class="card"><h2>5· <span>tus medidas</span></h2>
-  <p class="note">Mano izquierda · derecha (talles 0–9)</p><div id="sizes"></div></div>
- <div class="card"><h2>6· <span>entrega</span></h2>
-  <input type="date" id="date" style="width:100%;padding:8px;border-radius:10px;border:2px solid var(--a2);font:inherit">
-  <p class="note">Reservá con seña del 50% · Transferencia antes de hacer las uñas.</p></div>
- <div class="card"><div class="total" id="total"></div><p class="note" style="text-align:center">Precio estimado, tu diseñadora lo confirma por WhatsApp</p>
-  <a class="btn wa" id="buy" target="_blank">💬 Comprar por WhatsApp</a></div>
-</section>
-
-<!-- INSPO -->
-<section class="screen" id="s-inspo">
- <div class="card"><h2>✧ <span>mis inspos</span></h2>
-  <p class="note">Pegá links o fotos y armá tu collage. Arrastrá para ordenar.</p>
-  <button class="btn sm" onclick="addTile()">＋ Agregar link</button>
-  <button class="btn sm" style="background:#b9a7f0" onclick="gen()">✨ Crear diseño con IA</button></div>
- <div class="board" id="board"></div>
- <div class="card ai" id="genBox" style="display:none"><h2>✨ <span>diseño sugerido</span></h2>
-  <div class="nails" id="genPrev"></div><p class="note">Basado en tu collage: rosa pastel, moños y brillo. ¿Lo pedimos?</p>
-  <button class="btn" onclick="useGen()">Usar este diseño</button></div>
-</section>
-
-<!-- CUENTA -->
-<section class="screen" id="s-cuenta">
- <div class="card"><h2>🎀 <span>hola, Sofi</span></h2><p class="note">Tu panel es tuyo. Personalizalo.</p>
-  <div class="chips"><button class="chip on" data-t="rosa">rosa</button><button class="chip" data-t="lila">lila</button><button class="chip" data-t="menta">menta</button><button class="chip" data-t="negro">noche</button></div>
-  <p class="note">Tipografía</p>
-  <div class="chips"><button class="chip" data-f="'Quicksand'">suave</button><button class="chip" data-f="'VT323'">pixel</button><button class="chip" data-f="'Pacifico'">cursiva</button><button class="chip" data-f="'Orbitron'">y2k</button></div></div>
- <div class="card"><h2>🧾 <span>mis pedidos</span></h2>
-  <div class="row"><span>#012 · Almendra french + piedritas<br><span class="note">12 mar</span></span><span class="pill">entregado</span></div>
-  <div class="row"><span>#018 · Coffin cromo + cadenas<br><span class="note">29 may</span></span><span class="pill">entregado</span></div>
-  <div class="row"><span>#025 · Cuadrada lisa rosa<br><span class="note">en proceso</span></span><span class="pill" style="background:var(--a)">haciéndose</span></div>
-  <button class="btn sm" style="margin-top:8px">↻ Repetir un pedido</button></div>
-</section>
-
-<!-- ADMIN -->
-<section class="screen" id="s-admin">
- <div class="card"><h2>👑 <span>panel admin</span></h2>
-  <div class="stat"><div><b>7</b>pedidos nuevos</div><div><b>43</b>clientas</div><div><b>$312k</b>este mes</div></div></div>
- <div class="card"><h2>📋 <span>pedidos</span></h2>
-  <div class="row"><span>Cami · coffin cromo<br><span class="note">entrega 05/12 · $24.500</span></span><select style="width:110px"><option>nuevo</option><option>seña ok</option><option>haciendo</option><option>enviado</option></select></div>
-  <div class="row"><span>Mica · almendra french<br><span class="note">entrega 08/12 · $19.000</span></span><select style="width:110px"><option>seña ok</option><option>nuevo</option><option>haciendo</option><option>enviado</option></select></div></div>
- <div class="card"><h2>💸 <span>lista de precios</span></h2>
-  <p class="note">Cambiá un precio y la app de las clientas se actualiza.</p><div id="prices"></div>
-  <button class="btn sm" style="margin-top:8px" onclick="addItem()">＋ Agregar ítem</button></div>
-</section>
-
-<nav id="nav">
- <button class="on" data-s="pedido"><b>💅</b>Pedido</button>
- <button data-s="inspo"><b>🖼️</b>Inspo</button>
- <button data-s="cuenta"><b>🎀</b>Mi cuenta</button>
- <button data-s="admin"><b>👑</b>Admin</button>
-</nav>
-</div>
+<div id="app"><header id="hd"></header><main id="main"></main><nav id="nav" style="display:none"></nav></div>
+<div id="toast" class="toast" style="display:none"></div>
 
 <script>
 const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const fD=(i,t)=>new Date(i).toLocaleDateString('es-AR',t?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'});
 const SHAPES={cuadrada:"M6 58V10Q6 4 12 4H28Q34 4 34 10V58Z",redonda:"M6 58V22Q6 4 20 4Q34 4 34 22V58Z",almendra:"M6 58V30Q8 14 20 3Q32 14 34 30V58Z",coffin:"M6 58V24L12 4H28L34 24V58Z",stiletto:"M6 58V34Q10 16 20 0Q30 16 34 34V58Z"};
-let prices=[ // ejemplo de precios en ARS, editables
- {id:'base',n:'Base lisa (set 10 uñas)',p:12000,fixed:1},
- {id:'french',n:'French / degradé',p:3000},
- {id:'chrome',n:'Efecto cromo / ojo de gato',p:3500},
- {id:'art',n:'Nail art dibujado a mano',p:4000},
- {id:'stones',n:'Piedritas pequeñas',p:2000},
- {id:'chains',n:'Cadenas',p:3500},
- {id:'big',n:'Apliques grandes 3D (moños, charms)',p:5000},
- {id:'custom',n:'Diseño personalizado',p:6000}];
-const st={shape:'almendra',color:'#f6b8d1',on:new Set(['stones']),size:[...'4,3,4,5,6,4,3,4,5,6'.split(',')]};
-const COLORS=['#f6b8d1','#fff','#c9c6f5','#e8d0b8','#d94f7a','#2b2430'];
-const fmt=n=>'$'+n.toLocaleString('es-AR');
+const STAT=['Nuevo','Seña recibida','En producción','Listo','Entregado','Cancelado'];
+const SC={'Nuevo':'#b9a7f0','Seña recibida':'#e58bb0','En producción':'#e5a24a','Listo':'#5bbf9a','Entregado':'#6aa84f','Cancelado':'#999'};
+const METH=['Transferencia','Efectivo (entrega presencial)'];
+const COLORS=['#f6b8d1','#ffffff','#c9c6f5','#e8d0b8','#d94f7a','#2b2430'];
+const FING=['meñique','anular','medio','índice','pulgar'],FINR=[...FING].reverse();
+const WA='5491176096066';
+let D,me=null,view='landing',S={open:new Set(),bd:null,ref:new Set(),gen:null,f:'Todos',tab:'cat'},uidc=0;
+let B={shape:'almendra',color:'#f6b8d1',on:['stones'],size:[4,3,4,5,6,6,5,4,3,4],method:METH[0],due:'',ref:null,product:null,note:''};
 
-function nailSVG(i,shape,col,on){
- const id='c'+Math.random().toString(36).slice(2,7), d=SHAPES[shape];
- let g='';
- if(on.has('chrome'))g+=`<rect width="40" height="60" fill="url(#chr)" opacity=".65"/>`;
- if(on.has('french'))g+=`<rect x="0" y="0" width="40" height="16" fill="#fff" opacity=".92"/>`;
- if(on.has('art'))g+=`<path d="M12 40q4-10 8 0t8-6" stroke="#fff" stroke-width="2" fill="none"/>`;
- g+=`<ellipse cx="14" cy="24" rx="3" ry="9" fill="#fff" opacity=".35"/>`;
- let x='';
- if(on.has('stones'))x+=`<circle cx="20" cy="46" r="1.8" fill="#fff" stroke="#c9c6f5"/><circle cx="14" cy="42" r="1.3" fill="#fff"/><circle cx="26" cy="43" r="1.3" fill="#fff"/>`;
- if(on.has('chains'))x+=`<path d="M4 30Q20 44 36 30" stroke="#c9a24a" stroke-width="1.6" fill="none" stroke-dasharray="2 1.5"/>`;
- if(on.has('big'))x+=`<path d="M20 20l2.4 4.8 5.2.8-3.8 3.7.9 5.2-4.7-2.5-4.7 2.5.9-5.2-3.8-3.7 5.2-.8z" fill="#fff" stroke="#e58bb0"/>`;
- if(on.has('custom'))x+=`<text x="20" y="53" font-size="6" text-anchor="middle" fill="#fff">✦</text>`;
- return `<svg viewBox="0 0 40 60" width="58"><defs><linearGradient id="chr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b8b8d8"/><stop offset="1" stop-color="#fff"/></linearGradient><clipPath id="${id}"><path d="${d}"/></clipPath></defs>
- <path d="${d}" fill="${col}"/><g clip-path="url(#${id})">${g}</g>${x}<path d="${d}" fill="none" stroke="#0002"/></svg>`;
-}
-function drawNails(el,shape,col,on){el.innerHTML=[0,1,2,3,4].map(i=>`<div style="margin-top:${[14,6,0,6,18][i]}px">${nailSVG(i,shape,col,on)}</div>`).join('')}
+/* ---------- datos ---------- */
+function lines(P,on,prod){const L=[];if(prod)L.push({n:'Producto: '+prod.name,p:prod.price});else L.push({n:P[0].n,p:P[0].p});P.slice(1).forEach(p=>{if(on.includes(p.id))L.push({n:p.n,p:p.p})});return L}
+function mkO(P,n,uid,shape,color,on,ago,status,frac,method){const L=lines(P,on),tot=L.reduce((s,l)=>s+l.p,0),c=Date.now()-ago*864e5;
+ return{id:'LT-'+String(n).padStart(4,'0'),uid,shape,color,on,size:[4,3,4,5,6,6,5,4,3,4],method,lines:L,total:tot,paid:Math.round(tot*frac),status,created:new Date(c).toISOString(),due:new Date(c+8*864e5).toISOString().slice(0,10),hist:[{s:'Nuevo',t:new Date(c).toISOString()}].concat(status=='Nuevo'?[]:[{s:status,t:new Date(c+864e5).toISOString()}]),note:''}}
+function seed(){const P=[{id:'base',n:'Base lisa (set 10 uñas)',p:12000},{id:'french',n:'French / degradé',p:3000},{id:'chrome',n:'Efecto cromo / ojo de gato',p:3500},{id:'art',n:'Nail art dibujado a mano',p:4000},{id:'stones',n:'Piedritas pequeñas',p:2000},{id:'chains',n:'Cadenas',p:3500},{id:'big',n:'Apliques grandes 3D (moños, charms)',p:5000},{id:'custom',n:'Diseño personalizado',p:6000}];
+ const O=[['u1','almendra','#f6b8d1',['french','stones'],40,'Entregado',1,0],['u1','coffin','#c9c6f5',['chrome','chains'],20,'Entregado',1,0],['u2','coffin','#2b2430',['chrome','big'],12,'En producción',.5,0],['u3','almendra','#ffffff',['french'],9,'Seña recibida',.5,1],['u1','cuadrada','#f6b8d1',[],3,'Nuevo',0,0],['u2','stiletto','#d94f7a',['art','stones','big'],30,'Entregado',1,0],['u3','redonda','#e8d0b8',['french','art'],55,'Entregado',1,1],['u2','almendra','#f6b8d1',['french','stones','big'],2,'Nuevo',0,0]];
+ return{users:[{id:'u0',name:'Admin Lucid Touch',email:'admin@lucidtouch.com',pass:'admin123',role:'a'},{id:'u1',name:'Sofi',email:'sofi@demo.com',pass:'1234',role:'c'},{id:'u2',name:'Cami',email:'cami@demo.com',pass:'1234',role:'c'},{id:'u3',name:'Mica',email:'mica@demo.com',pass:'1234',role:'c'}],
+ prices:P,orders:O.map((r,i)=>mkO(P,i+1,r[0],r[1],r[2],r[3],r[4],r[5],r[6],METH[r[7]])),mails:[],tickets:[],session:null,
+ land:{title:'Press on hechas a mano',sub:'Elegí tu forma, tu diseño y tu talle. Las hago en casa y te las mando o te las entrego.',promo:'🎀 Promo de la semana: el 2do set con 15% off',promoOn:true},
+ products:[{id:'p1',name:'Set Cherry Bow',price:21000,desc:'Almendra rosa con moños 3D',emoji:'🎀',promo:1},{id:'p2',name:'Chrome Angel',price:19500,desc:'Coffin cromo y alitas',emoji:'🪽'},{id:'p3',name:'French Cloud',price:15000,desc:'French suave con piedritas',emoji:'☁️'},{id:'p4',name:'Jelly Mint',price:14000,desc:'Jelly menta translúcido',emoji:'🍃'}],
+ boards:[{id:'b1',uid:'u1',name:'Moños y rosa',cards:[{id:'c1',type:'color',txt:'#f6b8d1',x:8,y:8},{id:'c2',type:'note',txt:'Moños 3D chiquitos 🎀',x:160,y:8},{id:'c3',type:'link',txt:'https://pinterest.com/pin/coquette-nails',x:8,y:130}]},{id:'b2',uid:'u1',name:'Y2K chrome',cards:[{id:'c4',type:'color',txt:'#c9c6f5',x:8,y:8},{id:'c5',type:'note',txt:'Cromo + cadenas plateadas',x:160,y:8}]},{id:'b3',uid:'u2',name:'Dark glam',cards:[{id:'c6',type:'color',txt:'#2b2430',x:8,y:8},{id:'c7',type:'note',txt:'Stiletto negro con strass',x:160,y:8}]}]}}
+function load(){try{D=JSON.parse(localStorage.getItem('lt4'))}catch(e){}if(!D)D=seed()}
+function save(){try{localStorage.setItem('lt4',JSON.stringify(D))}catch(e){toast('Memoria llena: usá imágenes más chicas')}}
+const U=id=>D.users.find(u=>u.id==id)||{name:'?',email:''},O=id=>D.orders.find(o=>o.id==id),isA=()=>me&&me.role=='a';
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3800)}
+function mail(to,subj,body,link){D.mails.unshift({id:Date.now()+Math.random(),to,subj,body,link:link||'',t:new Date().toISOString()});save();toast('📧 Email enviado a '+to+': '+subj)}
 
-function render(){
- $('#shapes').innerHTML=Object.keys(SHAPES).map(s=>`<button class="chip ${s==st.shape?'on':''}" data-shape="${s}"><svg viewBox="0 0 40 60" width="14" style="vertical-align:middle"><path d="${SHAPES[s]}" fill="currentColor"/></svg> ${s}</button>`).join('');
- $('#colors').innerHTML=COLORS.map(c=>`<div class="sw ${c==st.color?'on':''}" style="background:${c}" data-c="${c}"></div>`).join('');
- drawNails($('#preview'),st.shape,st.color,st.on);
- $('#extras').innerHTML=prices.filter(p=>!p.fixed).map(p=>`<div class="row"><span>${p.n}</span><button class="chip ${st.on.has(p.id)?'on':''}" data-x="${p.id}">${st.on.has(p.id)?'✓ ':'＋ '}${fmt(p.p)}</button></div>`).join('');
- const hand=h=>[0,1,2,3,4].map(i=>`<div>${['meñ','anu','med','ind','pul'][h?4-i:i]}<select data-sz="${h*5+i}">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<option ${st.size[h*5+i]==n?'selected':''}>${n}</option>`).join('')}</select></div>`).join('');
- $('#sizes').innerHTML=`<div class="sizes">${hand(0)}</div><div style="height:8px"></div><div class="sizes">${hand(1)}</div>`;
- $('#prices').innerHTML=prices.map((p,i)=>`<div class="row"><span>${p.n}</span><input type="number" value="${p.p}" data-p="${i}"></div>`).join('');
- total();
-}
-function total(){
- const t=prices.reduce((s,p)=>s+((p.fixed||st.on.has(p.id))?p.p:0),0);
- $('#total').textContent=fmt(t);
- const ex=prices.filter(p=>st.on.has(p.id)).map(p=>'• '+p.n).join('\n')||'• (liso)';
- const msg=`Hola Lucid Touch! 💅 Quiero hacer un pedido:\n\nForma: ${st.shape}\nExtras:\n${ex}\nTalles: ${st.size.join('-')}\nEntrega: ${$('#date').value||'a coordinar'}\nTotal estimado: ${fmt(t)}`;
- $('#buy').href='https://wa.me/5491176096066?text='+encodeURIComponent(msg);
-}
-document.addEventListener('click',e=>{
- const t=e.target.closest('[data-shape],[data-c],[data-x],[data-t],[data-f],[data-s]');if(!t)return;
- if(t.dataset.shape)st.shape=t.dataset.shape;
- if(t.dataset.c)st.color=t.dataset.c;
- if(t.dataset.x)st.on.has(t.dataset.x)?st.on.delete(t.dataset.x):st.on.add(t.dataset.x);
- if(t.dataset.t){document.documentElement.dataset.t=t.dataset.t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b==t));return}
- if(t.dataset.f){document.documentElement.style.setProperty('--f',t.dataset.f+',sans-serif');return}
- if(t.dataset.s){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id=='s-'+t.dataset.s));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b==t));scrollTo(0,0);return}
- render();
-});
-document.addEventListener('input',e=>{
- if(e.target.dataset.p!=null){prices[e.target.dataset.p].p=+e.target.value||0;render2()}
- if(e.target.dataset.sz!=null)st.size[e.target.dataset.sz]=e.target.value;
- if(e.target.id=='date'||e.target.dataset.sz!=null)total();
-});
-function render2(){ // re-render sin perder foco del input de precios
- $('#extras').innerHTML=prices.filter(p=>!p.fixed).map(p=>`<div class="row"><span>${p.n}</span><button class="chip ${st.on.has(p.id)?'on':''}" data-x="${p.id}">${st.on.has(p.id)?'✓ ':'＋ '}${fmt(p.p)}</button></div>`).join('');total()}
-function addItem(){const n=prompt('Nombre del ítem (ej: Cadena larga)');if(!n)return;const p=+prompt('Precio en $');prices.push({id:'x'+Date.now(),n,p:p||0});render()}
-// IA simulada
-file.onchange=()=>{const f=file.files[0];if(!f)return;ref.src=URL.createObjectURL(f);ref.style.display='block';aiMsg.textContent='🔎 Analizando diseño…';
- setTimeout(()=>{st.on=new Set(['french','stones','big']);st.shape='coffin';aiMsg.innerHTML='✨ Detectado: <b>french + piedritas + 1 aplique grande</b>. Podés sacar o sumar abajo.';render()},1300)};
-// Inspo
-const tiles=[['#f6b8d1','moños 🎀',''],['#b9a7f0','chrome ✦','t2'],['#e8a0bf','french rosa','t3'],['#9fd6c8','jelly mint','']];
-function board(){$('#board').innerHTML=tiles.map(t=>`<div class="tile ${t[2]}" style="background:${t[0]}" draggable="true">${t[1]}</div>`).join('')}
-function addTile(){const u=prompt('Pegá un link o escribí una idea');if(u){tiles.push(['#d9a7e8',u.slice(0,30),'t3']);board()}}
-function gen(){genBox.style.display='block';drawNails(genPrev,'almendra','#f6b8d1',new Set(['french','big','stones']));genBox.scrollIntoView({behavior:'smooth'})}
-function useGen(){st.shape='almendra';st.color='#f6b8d1';st.on=new Set(['french','big','stones']);render();document.querySelector('[data-s=pedido]').click()}
-board();render();
+/* ---------- dibujo de uñas ---------- */
+function nailG(shape,col,on,id){const d=SHAPES[shape];let g='',x='';
+ if(on.includes('chrome'))g+='<rect width="40" height="60" fill="url(#chr)" opacity=".65"/>';
+ if(on.includes('french'))g+='<rect width="40" height="16" fill="#fff" opacity=".92"/>';
+ if(on.includes('art'))g+='<path d="M12 40q4-10 8 0t8-6" stroke="#fff" stroke-width="2" fill="none"/>';
+ g+='<ellipse cx="14" cy="24" rx="3" ry="9" fill="#fff" opacity=".35"/>';
+ if(on.includes('stones'))x+='<circle cx="20" cy="46" r="1.8" fill="#fff" stroke="#c9c6f5"/><circle cx="14" cy="42" r="1.3" fill="#fff"/><circle cx="26" cy="43" r="1.3" fill="#fff"/>';
+ if(on.includes('chains'))x+='<path d="M4 30Q20 44 36 30" stroke="#c9a24a" stroke-width="1.6" fill="none" stroke-dasharray="2 1.5"/>';
+ if(on.includes('big'))x+='<path d="M20 20l2.4 4.8 5.2.8-3.8 3.7.9 5.2-4.7-2.5-4.7 2.5.9-5.2-3.8-3.7 5.2-.8z" fill="#fff" stroke="#e58bb0"/>';
+ if(on.includes('custom'))x+='<text x="20" y="53" font-size="6" text-anchor="middle" fill="#fff">✦</text>';
+ return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${col}"/><g clip-path="url(#${id})">${g}</g>${x}<path d="${d}" fill="none" stroke="#0002"/>`}
+const DEFS='<defs><linearGradient id="chr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b8b8d8"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fbd9ea"/></linearGradient></defs>';
+function nailsIn(shape,col,on,y0){const u='n'+(++uidc)+'_',Y=[22,8,0,8,26];return[0,1,2,3,4].map(i=>`<g transform="translate(${i*66+6} ${Y[i]+y0}) scale(1.3)">${nailG(shape,col,on,u+i)}</g>`).join('')}
+const nailsSVG=(s,c,on)=>`<div class="nails"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 110" width="100%">${DEFS}${nailsIn(s,c,on,0)}</svg></div>`;
+function designSVG(o){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 170">${DEFS}<rect width="340" height="170" fill="url(#bg)"/><text x="170" y="22" font-size="15" text-anchor="middle" fill="#5b4a55" font-style="italic" font-family="serif">Lucid Touch · ${o.id}</text>${nailsIn(o.shape,o.color,o.on,32)}<text x="170" y="160" font-size="9" text-anchor="middle" fill="#5b4a55" font-family="sans-serif">${esc(o.shape)} · ${esc(o.lines.map(l=>l.n).join(' + ')).slice(0,70)}</text></svg>`}
+function dl(id){const o=O(id),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=1020;c.height=510;c.getContext('2d').drawImage(img,0,0,1020,510);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='diseno-'+o.id+'.png';a.click()})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(designSVG(o))}
+function shrink(file,max,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};i.src=r.result};r.readAsDataURL(file)}
+
+/* ---------- WhatsApp ---------- */
+function link(id){return location.href.split('#')[0]+'#/pedido/'+id}
+function waUrl(o){const u=U(o.uid);return 'https://wa.me/'+WA+'?text='+encodeURIComponent(`Hola Lucid Touch! 💅 Nuevo pedido *${o.id}*\nClienta: ${u.name} (${u.email})\nForma: ${o.shape}\n${o.lines.map(l=>'• '+l.n+' '+fmt(l.p)).join('\n')}\nTalles: ${o.size.join('-')}\nEntrega: ${o.due||'a coordinar'}\nMétodo de pago: ${o.method}\nTotal: ${fmt(o.total)}\n${o.note?'Nota: '+o.note+'\n':''}\n🖼️ Diseño acordado + detalle: ${link(o.id)}`)}
+
+/* ---------- componentes ---------- */
+const pillS=s=>`<span class="pill" style="background:${SC[s]}">${s}</span>`;
+function orderBox(o,adm){const u=U(o.uid),open=S.open.has(o.id),pct=o.total?Math.min(100,o.paid/o.total*100):0;
+ let h=`<div class="row" style="align-items:flex-start"><div><b>${o.id}</b> · ${esc(o.shape)}${adm?' · '+esc(u.name):''}<br><span class="note">${fD(o.created)} · entrega ${o.due?fD(o.due):'a coordinar'}</span></div><div style="text-align:right">${pillS(o.status)}<br><b>${fmt(o.total)}</b></div></div>
+ <div class="bar"><i style="width:${pct}%"></i></div><div class="note">Abonado ${fmt(o.paid)} de ${fmt(o.total)}${o.paid>=o.total?' ✅ pagado':' · saldo '+fmt(o.total-o.paid)}</div>
+ <button class="btn sm ghost" data-a="open" data-v="${o.id}">${open?'▲ Ocultar':'▼ Ver detalle'}</button>`;
+ if(open)h+=`<div style="margin:6px 0">${nailsSVG(o.shape,o.color,o.on)}
+ <p class="note"><b>Pedido ${o.id}</b>${adm?` · ${esc(u.name)} · ${esc(u.email)}`:''}<br>Forma: ${esc(o.shape)} · Talles: ${o.size.join('-')}<br>Método de pago: <b>${esc(o.method)}</b><br>Creado: ${fD(o.created,1)} · Entrega: ${o.due?fD(o.due):'a coordinar'}${o.note?'<br>Nota: '+esc(o.note):''}</p>
+ ${o.lines.map(l=>`<div class="row"><span>${esc(l.n)}</span><b>${fmt(l.p)}</b></div>`).join('')}
+ <div class="note" style="margin-top:6px"><b>Historial de estados</b></div><div class="tl">${o.hist.map(h=>`<div>${pillS(h.s)} ${fD(h.t,1)}</div>`).join('')}</div>
+ <button class="btn sm" data-a="dl" data-v="${o.id}">⬇️ Descargar diseño</button><a class="btn sm wa" target="_blank" href="${waUrl(o)}">💬 ${adm?'Ver mensaje de WhatsApp':'Enviar por WhatsApp'}</a>
+ ${adm?`<div class="row"><span>Estado</span><select data-i="status:${o.id}">${STAT.map(s=>`<option ${s==o.status?'selected':''}>${s}</option>`).join('')}</select></div>
+ <div class="row"><span>Total abonado $</span><input type="number" data-i="paid:${o.id}" value="${o.paid}"></div><p class="note">Al cambiar estado o pago, la clienta lo ve en su panel y recibe un email.</p>`:''}</div>`;
+ return `<div class="card">${h}</div>`}
+function boardHTML(b,ro){return `<div class="board" id="bd">${b.cards.map(c=>{let inner='';
+ if(c.type=='img')inner=`<img src="${c.src}">`;else if(c.type=='color')inner=`<div class="ph" style="background:${esc(c.txt)}"></div>`;else if(c.type=='gen')inner=nailsSVG(c.shape,c.color,c.on);
+ else if(c.type=='link')inner=`<div class="tx">🔗 <a href="${esc(c.txt)}" target="_blank" style="color:#d1578f">${esc(c.txt.replace(/^https?:\/\//,'').slice(0,34))}</a></div>`;else inner=`<div class="tx">${esc(c.txt)}</div>`;
+ if(c.type=='link'&&/\.(png|jpe?g|webp|gif)(\?|$)/i.test(c.txt))inner=`<img src="${esc(c.txt)}"><div class="tx"><a href="${esc(c.txt)}" target="_blank">link</a></div>`;
+ return `<div class="ci ${S.ref.has(c.id)?'sel':''}" data-id="${c.id}" ${ro?'data-ro=1':''} style="left:${c.x}px;top:${c.y}px">${inner}${ro?'':`<button class="x" data-a="delCard" data-v="${c.id}">×</button>`}${!ro&&(c.type=='img'||c.type=='gen')?`<div class="tx" style="padding:4px"><button class="btn sm ghost" style="padding:3px 8px;font-size:11px" data-a="refTog" data-v="${c.id}">${S.ref.has(c.id)?'✓ referencia':'usar de ref.'}</button></div>`:''}</div>`}).join('')||'<p class="note" style="padding:14px">Tablero vacío. Agregá links, imágenes, colores o notas ✨</p>'}</div>`}
+const bars=(t,obj)=>{const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,6),m=Math.max(1,...e.map(x=>x[1]));return `<div class="card bars"><h2><span>${t}</span></h2>${e.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><div class="bar"><i style="width:${v/m*100}%"></i></div><em>${v}</em></div>`).join('')||'<p class="note">Sin datos</p>'}</div>`};
+function cnt(arr){const o={};arr.forEach(k=>o[k]=(o[k]||0)+1);return o}
+
+/* ---------- vistas ---------- */
+const V={};
+V.landing=()=>`<div class="hero"><h1>${esc(D.land.title)}</h1><p>${esc(D.land.sub)}</p>
+ ${me?`<button class="btn" data-a="nav" data-v="${isA()?'dash':'pedido'}">${isA()?'Ir a mi panel':'💅 Armar mi pedido'}</button>`:`<button class="btn" data-a="nav" data-v="register">Crear mi cuenta</button><button class="btn ghost" data-a="nav" data-v="login">Ya tengo cuenta</button>`}</div>
+ ${D.land.promoOn&&D.land.promo?`<div class="promo">${esc(D.land.promo)}</div>`:''}
+ <div class="card"><h2><span>cómo funciona</span></h2><div class="steps"><div><b>📏</b>Elegí forma y talles</div><div><b>🖼️</b>Subí tu diseño y mirá el precio</div><div><b>💬</b>Confirmás por WhatsApp</div></div></div>
+ <div class="card"><h2><span>catálogo</span></h2><div class="grid">${D.products.map(p=>`<div class="prod"><div class="ph" ${p.img?`style="background-image:url(${p.img})"`:''}>${p.img?'':esc(p.emoji||'💅')}</div>${p.promo?'<span class="badge">promo</span>':''}<div class="t"><b>${esc(p.name)}</b><br>${esc(p.desc||'')}<br><b>${fmt(p.price)}</b><button class="btn sm" style="width:100%;margin-top:6px" data-a="want" data-v="${p.id}">Lo quiero</button></div></div>`).join('')}</div></div>
+ <div class="card"><h2><span>pagos y reservas</span></h2><p class="note">• Transferencia antes de hacer las uñas, sin excepción.<br>• Efectivo: entrega presencial (se abona el 25% por transferencia).<br>• Reservas con seña del 50%, plazo de 15 días.</p></div>`;
+const authFoot=`<p class="note" style="text-align:center"><a href="#" data-a="nav" data-v="landing">← volver al inicio</a></p>`;
+V.login=()=>`<div class="card"><h2><span>ingresar</span></h2><form data-f="login"><input name="email" type="email" placeholder="Email" required><input name="pass" type="password" placeholder="Contraseña" required><button class="btn">Ingresar</button></form>
+ <p class="note"><a href="#" data-a="nav" data-v="forgot">Olvidé mi contraseña</a> · <a href="#" data-a="nav" data-v="register">Crear cuenta</a></p>
+ <div class="demo">🧪 Demo: <button class="btn sm ghost" data-a="demo" data-v="sofi@demo.com">Entrar como clienta (Sofi)</button><button class="btn sm ghost" data-a="demo" data-v="admin@lucidtouch.com">Entrar como admin</button></div></div>${authFoot}`;
+V.register=()=>`<div class="card"><h2><span>crear cuenta</span></h2><form data-f="register"><input name="name" placeholder="Tu nombre" required><input name="email" type="email" placeholder="Email" required><input name="pass" type="password" placeholder="Contraseña (mín. 6)" minlength="6" required><label class="note"><input type="checkbox" required> Acepto los términos y la política de privacidad (si sos menor, con permiso de un adulto)</label><button class="btn">Registrarme</button></form><p class="note">Te mandamos un email de bienvenida 💌</p></div>${authFoot}`;
+V.forgot=()=>`<div class="card"><h2><span>recuperar contraseña</span></h2><form data-f="forgot"><input name="email" type="email" placeholder="Tu email" required><button class="btn">Enviarme el link</button></form></div>${authFoot}`;
+V.sent=()=>`<div class="card"><h2><span>revisá tu email</span></h2><p>Si la cuenta existe, te mandamos un link para crear una nueva contraseña.</p><div class="demo">🧪 Demo: en la app real el link llega a tu casilla.<br><button class="btn sm" data-a="nav" data-v="reset">📧 Abrir el email</button></div></div>${authFoot}`;
+V.reset=()=>`<div class="card"><h2><span>nueva contraseña</span></h2><form data-f="reset"><input name="pass" type="password" placeholder="Nueva contraseña" minlength="6" required><button class="btn">Guardar</button></form></div>`;
+
+V.pedido=()=>{const P=D.prices,L=lines(P,B.on,B.product),T=L.reduce((s,l)=>s+l.p,0);
+ return `<div class="card"><h2>1· <span>forma</span></h2><div class="chips">${Object.keys(SHAPES).map(s=>`<button class="chip ${s==B.shape?'on':''}" data-a="shape" data-v="${s}"><svg viewBox="0 0 40 60" width="13"><path d="${SHAPES[s]}" fill="currentColor"/></svg> ${s}</button>`).join('')}</div></div>
+ ${B.product?`<div class="promo">Pedís: ${esc(B.product.name)} · ${fmt(B.product.price)} <a href="#" data-a="noProd" style="color:#fff">(quitar)</a></div>`:''}
+ <div class="card"><h2>2· <span>tu diseño</span></h2><label class="btn sm">📎 Subir foto de referencia<input type="file" accept="image/*" data-i="refimg" style="display:none"></label>
+ ${B.ref?`<img src="${B.ref}" style="width:100%;border-radius:14px;margin-top:8px">`:''}<p class="note" id="aiMsg">La IA detecta qué lleva el diseño y calcula el precio (acá simulado).</p></div>
+ <div class="card"><h2>3· <span>así queda</span></h2>${nailsSVG(B.shape,B.color,B.on)}<div class="chips" style="justify-content:center;margin-top:10px">${COLORS.map(c=>`<div class="sw ${c==B.color?'on':''}" style="background:${c}" data-a="color" data-v="${c}"></div>`).join('')}</div></div>
+ <div class="card"><h2>4· <span>sumá o sacá</span></h2>${P.slice(1).map(p=>`<div class="row"><span>${esc(p.n)}</span><button class="chip ${B.on.includes(p.id)?'on':''}" data-a="tog" data-v="${p.id}">${B.on.includes(p.id)?'✓':'＋'} ${fmt(p.p)}</button></div>`).join('')}</div>
+ <div class="card"><h2>5· <span>tus talles</span></h2><p class="note">Mano izquierda / derecha (0–9)</p>${[0,1].map(h=>`<div class="sizes" style="margin-bottom:8px">${(h?FINR:FING).map((n,i)=>`<div>${n}<select data-i="size:${h*5+i}">${[0,1,2,3,4,5,6,7,8,9].map(k=>`<option ${B.size[h*5+i]==k?'selected':''}>${k}</option>`).join('')}</select></div>`).join('')}</div>`).join('')}</div>
+ <div class="card"><h2>6· <span>entrega y pago</span></h2><input type="date" data-i="due" value="${B.due}"><div class="chips" style="margin:6px 0">${METH.map(m=>`<button class="chip ${B.method==m?'on':''}" data-a="method" data-v="${m}">${m}</button>`).join('')}</div>
+ <textarea data-i="note" rows="2" placeholder="Notas para tu diseñadora (opcional)">${esc(B.note)}</textarea><p class="note">Transferencia antes de hacer las uñas · reservas con seña del 50%.</p></div>
+ <div class="card"><div class="total">${fmt(T)}</div><p class="note" style="text-align:center">Precio estimado · tu diseñadora lo confirma</p><button class="btn wa" data-a="buy">💬 Confirmar y enviar por WhatsApp</button></div>`};
+V.inspo=()=>{const bs=D.boards.filter(b=>b.uid==me.id);if(!S.bd||!bs.find(b=>b.id==S.bd))S.bd=bs[0]&&bs[0].id;const b=bs.find(x=>x.id==S.bd);
+ return `<div class="card"><h2>✧ <span>mis tableros</span></h2><div class="tabs">${bs.map(x=>`<button class="chip ${x.id==S.bd?'on':''}" data-a="bd" data-v="${x.id}">${esc(x.name)}</button>`).join('')}<button class="chip" data-a="newBd">＋ tablero</button></div></div>
+ ${b?`<div class="card"><div class="chips"><button class="btn sm" data-a="addLink">🔗 Link</button><label class="btn sm">📷 Imagen<input type="file" accept="image/*" data-i="inspoimg" style="display:none"></label><button class="btn sm ghost" data-a="pasteBtn">📋 Pegar imagen</button><button class="btn sm ghost" data-a="addNote">📝 Nota</button><button class="btn sm ghost" data-a="addColor">🎨 Color</button><button class="btn sm red" data-a="delBd">Borrar tablero</button></div>
+ <p class="note">Arrastrá las tarjetas para ordenarlas. También podés pegar una imagen con Ctrl+V / mantener apretado → pegar.</p>${boardHTML(b)}</div>
+ <div class="card" style="background:linear-gradient(135deg,#fff,#f6e9ff);border:2px dashed var(--a)"><h2>✨ <span>diseñar con IA</span></h2><p class="note">Usa el tablero "${esc(b.name)}" + tu texto${S.ref.size?` + ${S.ref.size} imagen(es) de referencia`:' (tocá "usar de ref." en una imagen)'}.</p>
+ <textarea id="prompt" rows="2" placeholder="Ej: almendra rosa pastel con french y moños chiquitos">${esc(S.prompt||'')}</textarea><button class="btn" data-a="gen">✨ Generar diseño</button>
+ ${S.gen?`<div>${nailsSVG(S.gen.shape,S.gen.color,S.gen.on)}<p class="note">${S.gen.busy?'Generando…':'Listo. En la app real lo genera Nano Banana con tu tablero, tu texto y tus imágenes.'}</p><button class="btn sm" data-a="saveGen">Guardar en tablero</button><button class="btn sm wa" data-a="useGen">Pedir este diseño</button></div>`:''}</div>`:'<div class="card">Creá tu primer tablero ✨</div>'}`};
+V.mis=()=>{const os=D.orders.filter(o=>o.uid==me.id).reverse();return `<h2 style="margin:14px 0 0"><span>mis pedidos</span></h2>${os.map(o=>orderBox(o,0)).join('')||'<div class="card">Todavía no hiciste pedidos 💅</div>'}`};
+V.cuenta=()=>{const ms=D.mails.filter(m=>m.to==me.email).slice(0,4);return `<div class="card"><h2>🎀 <span>hola, ${esc(me.name)}</span></h2><p class="note">${esc(me.email)}</p>
+ <div class="chips">${['rosa','lila','menta','negro'].map(t=>`<button class="chip ${(me.theme||'rosa')==t?'on':''}" data-a="theme" data-v="${t}">${t=='negro'?'noche':t}</button>`).join('')}</div><div class="chips" style="margin-top:6px">${[['suave',"'Quicksand'"],['pixel',"'VT323'"],['cursiva',"'Pacifico'"],['y2k',"'Orbitron'"]].map(f=>`<button class="chip" data-a="font" data-v="${f[1]}">${f[0]}</button>`).join('')}</div></div>
+ <div class="card"><h2><span>contraseña</span></h2><form data-f="chpass"><input name="old" type="password" placeholder="Contraseña actual" required><input name="pass" type="password" placeholder="Nueva contraseña" minlength="6" required><button class="btn sm">Cambiar</button></form><button class="btn sm ghost" data-a="forgotMe">Enviarme un email para restablecerla</button></div>
+ <div class="card"><h2><span>ayuda y soporte</span></h2><details><summary>¿Cómo sé mi talle?</summary>Medí el ancho de tu uña en mm y compará con la guía de talles (0 = más grande, 9 = más chica).</details><details><summary>¿Cuánto tardan?</summary>Entre 5 y 10 días, según el diseño.</details><details><summary>¿Cómo pago?</summary>Transferencia antes de hacerlas, o efectivo en entrega presencial.</details>
+ <form data-f="support"><textarea name="msg" rows="2" placeholder="Escribinos tu consulta" required></textarea><button class="btn sm">Enviar consulta</button><a class="btn sm wa" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola! Necesito ayuda 🙋')}">WhatsApp</a></form></div>
+ <div class="card"><h2><span>mis emails</span></h2><p class="note">Los mails automáticos que recibís (ejemplo):</p>${ms.map(m=>`<div class="mail"><b>${esc(m.subj)}</b><br>${esc(m.body)}</div>`).join('')||'<p class="note">Todavía no hay.</p>'}</div>`};
+/* admin */
+V.dash=()=>{const o=D.orders.filter(x=>x.status!='Cancelado'),tot=o.reduce((s,x)=>s+x.total,0),pd=o.reduce((s,x)=>s+x.paid,0);
+ const ex={};o.forEach(x=>x.lines.slice(x.lines[0].n.startsWith('Producto')?0:1).forEach(l=>ex[l.n]=(ex[l.n]||0)+1));
+ return `<h2 style="margin:14px 0 0"><span>dashboard</span></h2><div class="card"><div class="kpi"><div><b>${D.orders.length}</b>pedidos</div><div><b>${D.users.filter(u=>u.role=='c').length}</b>clientas</div><div><b>${fmt(tot)}</b>facturado</div><div><b>${fmt(pd)}</b>cobrado · pendiente ${fmt(tot-pd)}</div></div></div>
+ ${bars('formas más pedidas',cnt(o.map(x=>x.shape)))}${bars('extras más elegidos',ex)}${bars('estilos que más salen',cnt(o.map(x=>x.on.length?x.on.join(' + '):'liso')))}${bars('métodos de pago',cnt(o.map(x=>x.method.split(' ')[0])))}${bars('estados',cnt(D.orders.map(x=>x.status)))}${bars('inspos por clienta',cnt(D.boards.map(b=>U(b.uid).name).flatMap(n=>Array(1).fill(n))))}`};
+V.apedidos=()=>{const os=D.orders.filter(o=>S.f=='Todos'||o.status==S.f).slice().reverse();return `<h2 style="margin:14px 0 0"><span>pedidos</span></h2><div class="tabs">${['Todos',...STAT].map(s=>`<button class="chip ${S.f==s?'on':''}" data-a="filt" data-v="${s}">${s}</button>`).join('')}</div>${os.map(o=>orderBox(o,1)).join('')||'<div class="card">Sin pedidos</div>'}`};
+V.clientas=()=>{if(S.cl){const u=U(S.cl),bs=D.boards.filter(b=>b.uid==u.id),os=D.orders.filter(o=>o.uid==u.id);
+  return `<button class="btn sm ghost" data-a="clBack">← clientas</button><div class="card"><h2><span>${esc(u.name)}</span></h2><p class="note">${esc(u.email)} · ${os.length} pedidos · gastó ${fmt(os.reduce((s,o)=>s+o.total,0))}</p></div>
+  <h2><span>sus inspos</span></h2>${bs.map(b=>`<div class="card"><b>${esc(b.name)}</b>${boardHTML(b,1)}</div>`).join('')||'<div class="card">Aún sin tableros</div>'}<h2><span>sus pedidos</span></h2>${os.map(o=>orderBox(o,1)).join('')}`}
+ return `<h2 style="margin:14px 0 0"><span>clientas</span></h2><div class="card">${D.users.filter(u=>u.role=='c').map(u=>{const os=D.orders.filter(o=>o.uid==u.id);return `<div class="row"><span><b>${esc(u.name)}</b><br><span class="note">${esc(u.email)} · ${os.length} pedidos · ${D.boards.filter(b=>b.uid==u.id).length} tableros</span></span><button class="btn sm" data-a="client" data-v="${u.id}">Ver perfil</button></div>`}).join('')}</div>`};
+V.catalogo=()=>`<h2 style="margin:14px 0 0"><span>landing y catálogo</span></h2><div class="card"><h2><span>textos de inicio</span></h2><input data-i="land:title" value="${esc(D.land.title)}"><textarea data-i="land:sub" rows="2">${esc(D.land.sub)}</textarea><input data-i="land:promo" value="${esc(D.land.promo)}" placeholder="Texto de la promo"><label class="note"><input type="checkbox" data-i="land:promoOn" ${D.land.promoOn?'checked':''}> Mostrar banner de promo</label></div>
+ <div class="card"><h2><span>productos</span></h2>${D.products.map(p=>`<div class="row" style="flex-wrap:wrap"><div class="prod" style="width:70px;flex:none"><div class="ph" style="height:60px;font-size:26px;${p.img?`background-image:url(${p.img})`:''}">${p.img?'':esc(p.emoji||'💅')}</div></div><div style="flex:1;min-width:150px"><input data-i="prod:${p.id}:name" value="${esc(p.name)}"><input data-i="prod:${p.id}:desc" value="${esc(p.desc||'')}" placeholder="Descripción"><input type="number" data-i="prod:${p.id}:price" value="${p.price}"></div><div><label class="btn sm ghost">📷 Foto<input type="file" accept="image/*" data-i="prodimg:${p.id}" style="display:none"></label><label class="note"><input type="checkbox" data-i="prod:${p.id}:promo" ${p.promo?'checked':''}> promo</label><button class="btn sm red" data-a="delProd" data-v="${p.id}">Borrar</button></div></div>`).join('')}<button class="btn sm" data-a="addProd">＋ Nuevo producto</button></div>
+ <div class="card"><h2><span>precios de extras</span></h2><p class="note">Los usan las clientas para calcular su pedido.</p>${D.prices.map((p,i)=>`<div class="row"><input style="flex:1;width:auto" data-i="pname:${i}" value="${esc(p.n)}"><input type="number" data-i="price:${i}" value="${p.p}">${i?`<button class="btn sm red" data-a="delPrice" data-v="${i}">×</button>`:''}</div>`).join('')}<button class="btn sm" data-a="addItem">＋ Agregar ítem (ej: cadena larga)</button></div>`;
+V.inbox=()=>`<h2 style="margin:14px 0 0"><span>consultas</span></h2>${D.tickets.map(t=>`<div class="mail"><b>${esc(t.name)}</b> (${esc(t.email)}) · ${fD(t.t,1)}<br>${esc(t.msg)}</div>`).join('')||'<div class="card note">Sin consultas</div>'}<h2><span>emails automáticos enviados</span></h2><p class="note">Registro de los mails que manda la app (bienvenida, contraseña, estados, pagos).</p>${D.mails.slice(0,25).map(m=>`<div class="mail"><b>${esc(m.subj)}</b> → ${esc(m.to)}<br>${esc(m.body)}<br><span class="note">${fD(m.t,1)}</span></div>`).join('')||'<div class="card note">Todavía no se envió ninguno</div>'}`;
+
+/* ---------- render ---------- */
+const NAVC=[['landing','🏠','Inicio'],['pedido','💅','Pedido'],['inspo','🖼️','Inspo'],['mis','🧾','Pedidos'],['cuenta','🎀','Cuenta']],NAVA=[['dash','📊','Métricas'],['apedidos','🧾','Pedidos'],['clientas','👯','Clientas'],['catalogo','🛍️','Catálogo'],['inbox','📧','Inbox']];
+function R(){if(!me&&!['landing','login','register','forgot','sent','reset'].includes(view))view='landing';
+ if(me&&['login','register','forgot','sent'].includes(view))view=isA()?'dash':'landing';
+ document.documentElement.dataset.t=(me&&me.theme)||'rosa';if(me&&me.font)document.documentElement.style.setProperty('--f',me.font+',sans-serif');else document.documentElement.style.removeProperty('--f');
+ $('#hd').innerHTML=`<h1 class="logo" data-a="nav" data-v="${me?(isA()?'dash':'landing'):'landing'}">Lucid Touch<small>✦ press on · estudio de uñas ✦</small></h1>${me?`<span class="note">${isA()?'👑 admin':'🎀 '+esc(me.name)} <button class="btn sm ghost" data-a="logout">Salir</button></span>`:`<button class="btn sm" data-a="nav" data-v="login">Ingresar</button>`}`;
+ $('#main').innerHTML=V[view]();const n=$('#nav');n.style.display=me?'flex':'none';
+ if(me)n.innerHTML=(isA()?NAVA:NAVC).map(x=>`<button class="${view==x[0]?'on':''}" data-a="nav" data-v="${x[0]}"><b>${x[1]}</b>${x[2]}</button>`).join('')}
+function go(v){view=v;R();scrollTo(0,0)}
+function login(u){me=u;D.session=u.id;save();if(location.hash.startsWith('#/pedido/')){route();return}go(isA()?'dash':'landing')}
+function route(){const m=location.hash.match(/#\/pedido\/(LT-\d+)/);if(!m)return;if(!me){toast('Ingresá para ver el pedido '+m[1]);return go('login')}
+ const o=O(m[1]);if(!o)return toast('Pedido no encontrado');if(isA()){S.open.add(o.id);S.f='Todos';go('apedidos')}else if(o.uid==me.id){S.open.add(o.id);go('mis')}else toast('Ese pedido no es tuyo')}
+
+/* ---------- acciones ---------- */
+const A={nav:v=>go(v),logout:()=>{me=null;D.session=null;save();go('landing')},demo:e=>{login(D.users.find(u=>u.email==e))},
+ shape:v=>{B.shape=v;R()},color:v=>{B.color=v;R()},tog:v=>{B.on=B.on.includes(v)?B.on.filter(x=>x!=v):[...B.on,v];R()},method:v=>{B.method=v;R()},noProd:()=>{B.product=null;R()},
+ want:id=>{const p=D.products.find(x=>x.id==id);B.product={name:p.name,price:p.price};B.note='Quiero: '+p.name;if(!me){toast('Creá tu cuenta o ingresá para pedir');return go('register')}go('pedido')},
+ buy:()=>{if(!B.due&&!confirm('No elegiste fecha de entrega. ¿Seguimos "a coordinar"?'))return;const L=lines(D.prices,B.on,B.product),o={id:'LT-'+String(D.orders.length+1).padStart(4,'0'),uid:me.id,shape:B.shape,color:B.color,on:[...B.on],size:[...B.size],method:B.method,lines:L,total:L.reduce((s,l)=>s+l.p,0),paid:0,status:'Nuevo',created:new Date().toISOString(),due:B.due,note:B.note,hist:[{s:'Nuevo',t:new Date().toISOString()}]};
+  D.orders.push(o);save();mail(me.email,'Recibimos tu pedido '+o.id,`Total estimado ${fmt(o.total)}. Pago: ${o.method}. Te escribimos por WhatsApp para coordinar.`);
+  B={shape:'almendra',color:'#f6b8d1',on:['stones'],size:[4,3,4,5,6,6,5,4,3,4],method:METH[0],due:'',ref:null,product:null,note:''};S.open=new Set([o.id]);go('mis');try{window.open(waUrl(o),'_blank')}catch(e){}toast('Pedido '+o.id+' creado ✨ Si no se abrió WhatsApp, tocá el botón verde del detalle')},
+ open:id=>{S.open.has(id)?S.open.delete(id):S.open.add(id);R()},dl:id=>dl(id),filt:v=>{S.f=v;R()},client:id=>{S.cl=id;R()},clBack:()=>{S.cl=null;R()},
+ theme:t=>{me.theme=t;save();R()},font:f=>{me.font=f;save();R()},
+ forgotMe:()=>{mail(me.email,'Restablecé tu contraseña','Tocá el link para crear una nueva contraseña (válido 1 hora).');},
+ bd:id=>{S.bd=id;S.ref=new Set();R()},newBd:()=>{const n=prompt('Nombre del tablero (ej: Verano, Coquette, Y2K)');if(!n)return;const b={id:'b'+Date.now(),uid:me.id,name:n,cards:[]};D.boards.push(b);S.bd=b.id;save();R()},
+ delBd:()=>{if(confirm('¿Borrar este tablero?')){D.boards=D.boards.filter(b=>b.id!=S.bd);S.bd=null;save();R()}},
+ addLink:()=>{const u=prompt('Pegá un link (Pinterest, Instagram, imagen…)');if(u)addCard({type:'link',txt:u.trim()})},addNote:()=>{const u=prompt('Escribí tu idea');if(u)addCard({type:'note',txt:u})},addColor:()=>{const u=prompt('Color en formato #ff99cc',COLORS[Math.floor(Math.random()*5)]);if(u)addCard({type:'color',txt:u})},
+ pasteBtn:async()=>{try{const it=await navigator.clipboard.read();for(const i of it){const t=i.types.find(x=>x.startsWith('image/'));if(t){const b=await i.getType(t);return shrink(b,500,src=>addCard({type:'img',src}))}}toast('No hay imagen en el portapapeles')}catch(e){toast('Tu navegador no deja pegar con el botón: usá Ctrl+V o mantené apretado → pegar')}},
+ delCard:id=>{const b=bd();b.cards=b.cards.filter(c=>c.id!=id);S.ref.delete(id);save();R()},refTog:id=>{S.ref.has(id)?S.ref.delete(id):S.ref.add(id);R()},
+ gen:()=>{S.prompt=$('#prompt').value;const t=(S.prompt+' '+bd().cards.map(c=>c.txt||'').join(' ')).toLowerCase(),on=[];
+  [['french|franc','french'],['croma|cromo|chrome|espejo','chrome'],['moñ|mono|bow|charm|ala','big'],['piedr|strass|brill','stones'],['cadena','chains'],['dibujo|flor|arte|art','art']].forEach(([r,k])=>{if(new RegExp(r).test(t))on.push(k)});
+  const cmap=[['rosa|pink|coquette','#f6b8d1'],['lila|violeta','#c9c6f5'],['negr|dark','#2b2430'],['blanc','#ffffff'],['roj|cherry','#d94f7a'],['nude|beige','#e8d0b8']];let col=(bd().cards.find(c=>c.type=='color')||{}).txt||'#f6b8d1';cmap.forEach(([r,c])=>{if(new RegExp(r).test(S.prompt.toLowerCase()))col=c});
+  const sh=Object.keys(SHAPES).find(s=>t.includes(s))||'almendra';S.gen={shape:sh,color:col,on:on.length?on:['stones'],busy:1};R();setTimeout(()=>{S.gen.busy=0;R()},900)},
+ saveGen:()=>{addCard({type:'gen',shape:S.gen.shape,color:S.gen.color,on:S.gen.on});S.gen=null},useGen:()=>{B.shape=S.gen.shape;B.color=S.gen.color;B.on=[...S.gen.on];B.note='Diseño generado con IA desde el tablero "'+bd().name+'"';go('pedido')},
+ addProd:()=>{D.products.push({id:'p'+Date.now(),name:'Nuevo producto',price:15000,desc:'',emoji:'💅'});save();R()},delProd:id=>{D.products=D.products.filter(p=>p.id!=id);save();R()},
+ addItem:()=>{const n=prompt('Nombre del ítem');if(!n)return;D.prices.push({id:'x'+Date.now(),n,p:+prompt('Precio $')||0});save();R()},delPrice:i=>{D.prices.splice(i,1);save();R()}};
+const bd=()=>D.boards.find(b=>b.id==S.bd);
+function addCard(c){const b=bd(),n=b.cards.length;c.id='c'+Date.now()+n;c.x=8+(n%2)*152;c.y=8+Math.floor(n/2)*135;b.cards.push(c);save();R()}
+const CH={status:(id,t)=>{const o=O(id);o.status=t.value;o.hist.push({s:t.value,t:new Date().toISOString()});save();mail(U(o.uid).email,`Tu pedido ${o.id}: ${t.value}`,`Actualizamos el estado de tu pedido a "${t.value}".`);R()},
+ paid:(id,t)=>{const o=O(id);o.paid=Math.max(0,+t.value||0);save();mail(U(o.uid).email,`Pago registrado en ${o.id}`,`Abonado ${fmt(o.paid)} de ${fmt(o.total)}.`);R()},
+ size:(i,t)=>{B.size[i]=+t.value},due:(_,t)=>{B.due=t.value},note:(_,t)=>{B.note=t.value},
+ refimg:(_,t)=>{shrink(t.files[0],500,s=>{B.ref=s;B.on=['french','stones','big'];B.shape='coffin';R();$('#aiMsg').textContent='🔎 Analizando…';setTimeout(()=>{if($('#aiMsg'))$('#aiMsg').innerHTML='✨ Detectado: <b>french + piedritas + 1 aplique grande</b>. Podés sacar o sumar abajo.'},1100)})},
+ inspoimg:(_,t)=>{shrink(t.files[0],500,src=>addCard({type:'img',src}))},
+ prodimg:(id,t)=>{shrink(t.files[0],500,s=>{D.products.find(p=>p.id==id).img=s;save();R()})},
+ land:(k,t)=>{D.land[k]=t.type=='checkbox'?t.checked:t.value;save();toast('Landing actualizada ✓')},
+ price:(i,t)=>{D.prices[i].p=+t.value||0;save();toast('Precio actualizado ✓')},pname:(i,t)=>{D.prices[i].n=t.value;save()},
+ prod:(id,t,f)=>{const p=D.products.find(x=>x.id==id);p[f]=t.type=='checkbox'?t.checked:f=='price'?+t.value||0:t.value;save();toast('Producto guardado ✓')}};
+const F={login:f=>{const u=D.users.find(x=>x.email==f.get('email').trim().toLowerCase()&&x.pass==f.get('pass'));u?login(u):toast('Email o contraseña incorrectos')},
+ register:f=>{const em=f.get('email').trim().toLowerCase();if(D.users.find(u=>u.email==em))return toast('Ese email ya tiene cuenta');const u={id:'u'+Date.now(),name:f.get('name').trim(),email:em,pass:f.get('pass'),role:'c'};D.users.push(u);save();mail(em,'¡Bienvenida a Lucid Touch! 💅',`Hola ${u.name}, tu cuenta está lista. Ya podés armar tu primer pedido.`);login(u)},
+ forgot:f=>{const em=f.get('email').trim().toLowerCase();S.rs=em;if(D.users.find(u=>u.email==em))mail(em,'Restablecé tu contraseña','Tocá el link para crear una nueva contraseña (válido 1 hora).');go('sent')},
+ reset:f=>{const u=D.users.find(x=>x.email==S.rs);if(u){u.pass=f.get('pass');save();mail(u.email,'Tu contraseña fue cambiada','Si no fuiste vos, escribinos enseguida.')}toast('Contraseña actualizada ✓');go('login')},
+ chpass:f=>{if(f.get('old')!=me.pass)return toast('La contraseña actual no coincide');me.pass=f.get('pass');save();mail(me.email,'Tu contraseña fue cambiada','Si no fuiste vos, escribinos enseguida.')},
+ support:f=>{D.tickets.unshift({name:me.name,email:me.email,msg:f.get('msg'),t:new Date().toISOString()});save();mail(me.email,'Recibimos tu consulta','Te respondemos a la brevedad por email o WhatsApp.')}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.tagName=='A'&&t.getAttribute('href')=='#')e.preventDefault();const f=A[t.dataset.a];if(f)f(t.dataset.v,t)});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset.i;if(!k)return;const[a,x,y]=k.split(':');CH[a]&&CH[a](x,t,y)});
+document.addEventListener('submit',e=>{e.preventDefault();const n=e.target.dataset.f;if(F[n]){F[n](new FormData(e.target));if(n=='chpass'||n=='support')e.target.reset()}});
+document.addEventListener('paste',e=>{if(view!='inspo'||!bd())return;for(const i of e.clipboardData.items)if(i.type.startsWith('image/')){shrink(i.getAsFile(),500,src=>addCard({type:'img',src}));e.preventDefault();return}const tx=e.clipboardData.getData('text');if(/^https?:\/\//.test(tx)&&!/INPUT|TEXTAREA/.test(e.target.tagName))addCard({type:'link',txt:tx.trim()})});
+let dr=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.ci');if(!c||c.dataset.ro||e.target.closest('button,a,label'))return;dr={c,sx:e.clientX,sy:e.clientY,ox:c.offsetLeft,oy:c.offsetTop};c.setPointerCapture(e.pointerId)});
+document.addEventListener('pointermove',e=>{if(!dr)return;dr.c.style.left=Math.max(0,dr.ox+e.clientX-dr.sx)+'px';dr.c.style.top=Math.max(0,dr.oy+e.clientY-dr.sy)+'px'});
+document.addEventListener('pointerup',()=>{if(!dr)return;const c=bd().cards.find(x=>x.id==dr.c.dataset.id);c.x=dr.c.offsetLeft;c.y=dr.c.offsetTop;dr=null;save()});
+addEventListener('hashchange',route);
+load();me=D.users.find(u=>u.id==D.session)||null;R();route();
 </script></body></html>

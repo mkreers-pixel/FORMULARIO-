@@ -58,6 +58,30 @@ nav button b{display:block;font-size:20px}nav button.on{opacity:1;color:#d1578f}
 .toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#5b4a55;color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;z-index:20;max-width:92%;box-shadow:0 6px 20px #0004}
 details{border-bottom:1px dashed #0002;padding:6px 0;font-size:14px}summary{cursor:pointer;font-weight:700}
 .demo{font-size:12px;background:#fff7d6;border-radius:12px;padding:8px;color:#6b5a1e}
+
+/* inicio cinematográfico */
+.hero{position:relative;overflow:hidden;padding:54px 14px 46px;border-radius:32px;box-shadow:inset 0 0 50px #fff9,0 14px 44px #f4a8c766;margin:10px 0}
+.hero::before{content:'';position:absolute;width:420px;height:420px;left:50%;top:50%;margin:-210px 0 0 -210px;background:conic-gradient(from 0deg,var(--a),var(--a2),#fff,var(--a));filter:blur(64px);opacity:.5;border-radius:50%;animation:spin 14s linear infinite}
+.hero.noche{box-shadow:inset 0 0 60px #000a,0 14px 44px #6b4a8099}
+.hero>*:not(.fx-layer){position:relative;z-index:2}
+.fx-layer{position:absolute;inset:0;z-index:1;pointer-events:none}
+.star{position:absolute;color:var(--a);font-style:normal;animation:tw 3s ease-in-out infinite}.hero.noche .star{color:#fff}
+.fl{position:absolute;font-style:normal;animation:flo 6s ease-in-out infinite;filter:drop-shadow(0 10px 10px #0003)}
+.orb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--a) 55%,var(--a2));box-shadow:0 0 26px var(--a)}
+.hero h1{font-size:42px;line-height:1.05;margin:6px 0 12px}
+.hero h1 .w{white-space:nowrap;display:inline-block}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(26px) rotate(5deg);filter:blur(8px);animation:chIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero p{max-width:320px;margin:0 auto 14px;opacity:0;animation:fadeUp 1s 1s forwards}
+.hero .btn{max-width:260px;margin:8px auto;opacity:0;animation:fadeUp 1s 1.2s forwards}
+.mq{overflow:hidden;white-space:nowrap;margin:10px -16px;padding:6px 0;border-block:1px dashed var(--a);font-family:'VT323';font-size:22px;letter-spacing:2px}
+.mq span{display:inline-block;padding-left:100%;animation:mq 22s linear infinite}
+.fx .rv{opacity:0;transform:translateY(46px) scale(.96);filter:blur(5px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.fx .rv.in{opacity:1;transform:none;filter:none}
+.fx .prod.in:hover{transform:translateY(-6px) rotate(-1deg)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes flo{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(calc(var(--r,0deg) + 7deg))}}
+@keyframes chIn{to{opacity:1;transform:none;filter:none}}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes mq{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .ch,.hero p,.hero .btn,.fx .rv{opacity:1!important;transform:none!important;filter:none!important}}
 </style></head><body>
 <div id="app"><header id="hd"></header><main id="main"></main><nav id="nav" style="display:none"></nav></div>
 <div id="toast" class="toast" style="display:none"></div>
@@ -155,12 +179,18 @@ function cnt(arr){const o={};arr.forEach(k=>o[k]=(o[k]||0)+1);return o}
 const V={};
 const SEC={promo:'Banner de promo',steps:'Cómo funciona',catalog:'Catálogo',pay:'Pagos y reservas'};
 const HB={rosa:'linear-gradient(160deg,#fff,#fbe4f0 60%,#e3e1fb)',lila:'linear-gradient(160deg,#fff,#ece6ff 60%,#fbe4f0)',menta:'linear-gradient(160deg,#fff,#dff7ee 60%,#e3e1fb)',noche:'linear-gradient(160deg,#3a2f47,#6b4a80)'};
-const BL={promo:ed=>{const l=D.land;return(l.promoOn&&(l.promo||l.promoImg))?`<div class="promo" style="padding:0;overflow:hidden">${l.promoImg?`<img src="${l.promoImg}" style="width:100%;display:block">`:''}${l.promo?`<div style="padding:10px">${esc(l.promo)}</div>`:''}</div>`:ed?'<div class="promo" style="opacity:.35">Banner de promo oculto</div>':''},
- steps:()=>`<div class="card"><h2><span>${esc(D.land.stepsTitle)}</span></h2><div class="steps">${D.land.steps.map(x=>`<div><b>${esc(x.e)}</b>${esc(x.t)}</div>`).join('')}</div></div>`,
- catalog:ed=>`<div class="card"><h2><span>${esc(D.land.catTitle)}</span></h2><div class="grid">${D.products.map(p=>`<div class="prod"><div class="ph" ${p.img?`style="background-image:url(${p.img})"`:''}>${p.img?'':esc(p.emoji||'💅')}</div>${p.promo?'<span class="badge">promo</span>':''}<div class="t"><b>${esc(p.name)}</b><br>${esc(p.desc||'')}<br><b>${fmt(p.price)}</b>${ed?`<div class="mv"><button data-a="mvProd" data-v="${p.id}:-1">◀</button><button data-a="mvProd" data-v="${p.id}:1">▶</button></div>`:`<button class="btn sm" style="width:100%;margin-top:6px" data-a="want" data-v="${p.id}">Lo quiero</button>`}</div></div>`).join('')}</div></div>`,
- pay:()=>`<div class="card"><h2><span>${esc(D.land.payTitle)}</span></h2><p class="note">• Transferencia antes de hacer las uñas, sin excepción.${D.settings.alias?` Alias: <b>${esc(D.settings.alias)}</b>`:''}<br>• Efectivo: entrega presencial (se abona el 25% por transferencia).<br>• Reservas con seña del ${D.settings.sena}%, plazo de ${D.settings.plazo} días.${D.land.payExtra?`<br>${esc(D.land.payExtra)}`:''}</p></div>`};
-function landingHTML(ed){const hero=`<div class="hero" style="background:${HB[D.land.heroBg]||HB.rosa};${D.land.heroBg=='noche'?'color:#fff':''}"><h1>${esc(D.land.title)}</h1><p>${esc(D.land.sub)}</p>${me&&!ed?`<button class="btn" data-a="nav" data-v="${isA()?'dash':'pedido'}">${isA()?'Ir a mi panel':'💅 Armar mi pedido'}</button>`:`<button class="btn" ${ed?'':'data-a="nav" data-v="register"'}>Crear mi cuenta</button><button class="btn ghost" ${ed?'':'data-a="nav" data-v="login"'}>Ya tengo cuenta</button>`}</div>`;
- return hero+D.land.order.map(k=>{const hid=D.land.hide.includes(k);if(!ed&&hid)return'';const h=BL[k](ed);return ed?`<div style="outline:2px dashed var(--a);border-radius:20px;margin:8px 0;${hid?'opacity:.4':''}"><div class="mv"><span class="note" style="flex:1">${SEC[k]}${hid?' (oculta)':''}</span><button data-a="hideSec" data-v="${k}">${hid?'👁 mostrar':'🙈 ocultar'}</button><button data-a="mvSec" data-v="${k}:-1">▲</button><button data-a="mvSec" data-v="${k}:1">▼</button></div>${h}</div>`:h}).join('')}
+const BL={promo:ed=>{const l=D.land;return(l.promoOn&&(l.promo||l.promoImg))?`<div class="promo rv" style="padding:0;overflow:hidden">${l.promoImg?`<img src="${l.promoImg}" style="width:100%;display:block">`:''}${l.promo?`<div style="padding:10px">${esc(l.promo)}</div>`:''}</div>`:ed?'<div class="promo" style="opacity:.35">Banner de promo oculto</div>':''},
+ steps:()=>`<div class="card rv"><h2><span>${esc(D.land.stepsTitle)}</span></h2><div class="steps">${D.land.steps.map(x=>`<div><b>${esc(x.e)}</b>${esc(x.t)}</div>`).join('')}</div></div>`,
+ catalog:ed=>`<div class="card rv"><h2><span>${esc(D.land.catTitle)}</span></h2><div class="grid">${D.products.map((p,i)=>`<div class="prod rv" style="transition-delay:${(i*.08).toFixed(2)}s"><div class="ph" ${p.img?`style="background-image:url(${p.img})"`:''}>${p.img?'':esc(p.emoji||'💅')}</div>${p.promo?'<span class="badge">promo</span>':''}<div class="t"><b>${esc(p.name)}</b><br>${esc(p.desc||'')}<br><b>${fmt(p.price)}</b>${ed?`<div class="mv"><button data-a="mvProd" data-v="${p.id}:-1">◀</button><button data-a="mvProd" data-v="${p.id}:1">▶</button></div>`:`<button class="btn sm" style="width:100%;margin-top:6px" data-a="want" data-v="${p.id}">Lo quiero</button>`}</div></div>`).join('')}</div></div>`,
+ pay:()=>`<div class="card rv"><h2><span>${esc(D.land.payTitle)}</span></h2><p class="note">• Transferencia antes de hacer las uñas, sin excepción.${D.settings.alias?` Alias: <b>${esc(D.settings.alias)}</b>`:''}<br>• Efectivo: entrega presencial (se abona el 25% por transferencia).<br>• Reservas con seña del ${D.settings.sena}%, plazo de ${D.settings.plazo} días.${D.land.payExtra?`<br>${esc(D.land.payExtra)}`:''}</p></div>`};
+function titleFX(t){let i=0;return t.split(' ').map(w=>`<span class="w">${[...w].map(c=>`<span class="ch" style="animation-delay:${(i++*.05).toFixed(2)}s">${esc(c)}</span>`).join('')}</span>`).join(' ')}
+function heroFX(){let h='';for(let i=0;i<22;i++)h+=`<i class="star" style="left:${(i*37+11)%97}%;top:${(i*53+7)%95}%;animation-delay:${((i*.37)%3).toFixed(2)}s;font-size:${8+i%4*3}px">✦</i>`;
+ const N=(sh,c,on,st,d,r)=>`<svg viewBox="0 0 40 60" class="fl" data-d="${d}" style="${st};--r:${r}deg">${DEFS}${nailG(sh,c,on,'fx'+(++uidc))}</svg>`;
+ return h+N('almendra','#f6b8d1',['french','stones'],'left:4%;top:12%;width:54px',.12,-14)+N('coffin','#c9c6f5',['chrome'],'right:5%;top:8%;width:60px;animation-delay:-2s',.2,12)+N('stiletto','#d94f7a',['big'],'left:9%;bottom:8%;width:46px;animation-delay:-4s',.28,10)+N('redonda','#ffffff',['stones','chains'],'right:10%;bottom:10%;width:50px;animation-delay:-1s',.16,-8)
+ +'<i class="fl orb" data-d=".1" style="left:30%;top:4%"></i><i class="fl orb" data-d=".24" style="right:26%;bottom:3%;width:22px;height:22px;animation-delay:-3s"></i><i class="fl" data-d=".18" style="left:86%;top:60%;font-size:24px;animation-delay:-2.5s">🎀</i><i class="fl" data-d=".14" style="left:2%;top:50%;font-size:20px;animation-delay:-1.5s">💎</i>'}
+function marquee(ed){if(ed)return'';const t=`✦ press on ✦ hechas a mano ✦ ${esc(D.settings.studio)} ✦ tu estilo, tu talle ✦ `;return `<div class="mq"><span>${t.repeat(3)}</span></div>`}
+function landingHTML(ed){const hero=`<div class="hero ${D.land.heroBg}" style="background:${HB[D.land.heroBg]||HB.rosa};${D.land.heroBg=='noche'?'color:#fff':''}"><div class="fx-layer">${heroFX()}</div><h1>${titleFX(D.land.title)}</h1><p>${esc(D.land.sub)}</p>${me&&!ed?`<button class="btn" data-a="nav" data-v="${isA()?'dash':'pedido'}">${isA()?'Ir a mi panel':'💅 Armar mi pedido'}</button>`:`<button class="btn" ${ed?'':'data-a="nav" data-v="register"'}>Crear mi cuenta</button><button class="btn ghost" ${ed?'':'data-a="nav" data-v="login"'}>Ya tengo cuenta</button>`}</div>`;
+ return hero+marquee(ed)+D.land.order.map(k=>{const hid=D.land.hide.includes(k);if(!ed&&hid)return'';const h=BL[k](ed);return ed?`<div style="outline:2px dashed var(--a);border-radius:20px;margin:8px 0;${hid?'opacity:.4':''}"><div class="mv"><span class="note" style="flex:1">${SEC[k]}${hid?' (oculta)':''}</span><button data-a="hideSec" data-v="${k}">${hid?'👁 mostrar':'🙈 ocultar'}</button><button data-a="mvSec" data-v="${k}:-1">▲</button><button data-a="mvSec" data-v="${k}:1">▼</button></div>${h}</div>`:h}).join('')}
 V.landing=()=>landingHTML(0);
 const authFoot=`<p class="note" style="text-align:center"><a href="#" data-a="nav" data-v="landing">← volver al inicio</a></p>`;
 V.login=()=>`<div class="card"><h2><span>ingresar</span></h2><form data-f="login"><input name="email" type="email" placeholder="Email" required><input name="pass" type="password" placeholder="Contraseña" required><button class="btn">Ingresar</button></form>
@@ -237,12 +267,17 @@ V.inboxList=()=>`<h2 style="margin:14px 0 0"><span>consultas</span></h2>${D.tick
 
 /* ---------- render ---------- */
 const NAVC=[['landing','🏠','Inicio'],['pedido','💅','Pedido'],['inspo','🖼️','Inspo'],['mis','🧾','Pedidos'],['cuenta','🎀','Cuenta']],NAVA=[['dash','📊','Métricas'],['apedidos','🧾','Pedidos'],['clientas','👯','Clientas'],['catalogo','🛍️','Catálogo'],['inbox','📧','Emails'],['ajustes','⚙️','Ajustes']];
-function R(){if(!me&&!['landing','login','register','forgot','sent','reset'].includes(view))view='landing';
+function R(){R0();fx()}
+function R0(){if(!me&&!['landing','login','register','forgot','sent','reset'].includes(view))view='landing';
  if(me&&['login','register','forgot','sent'].includes(view))view=isA()?'dash':'landing';
  document.documentElement.dataset.t=(me&&me.theme)||'rosa';{const st=document.documentElement.style;['--a','--a2','--bg'].forEach((p,i)=>{const v=me&&[me.c1,me.c2,me.cbg][i];v?st.setProperty(p,v):st.removeProperty(p)})}if(me&&me.font)document.documentElement.style.setProperty('--f',me.font+',sans-serif');else document.documentElement.style.removeProperty('--f');
  $('#hd').innerHTML=`<h1 class="logo" data-a="nav" data-v="${me?(isA()?'dash':'landing'):'landing'}">Lucid Touch<small>✦ press on · estudio de uñas ✦</small></h1>${me?`<span class="note">${isA()?'👑 '+esc(me.name):'🎀 '+esc(me.name)} <button class="btn sm ghost" data-a="logout">Salir</button></span>`:`<button class="btn sm" data-a="nav" data-v="login">Ingresar</button>`}`;
  $('#main').innerHTML=V[view]();const n=$('#nav');n.style.display=me?'flex':'none';
  if(me)n.innerHTML=(isA()?NAVA:NAVC).map(x=>`<button class="${view==x[0]?'on':''}" data-a="nav" data-v="${x[0]}"><b>${x[1]}</b>${x[2]}</button>`).join('')}
+let mx=0;
+function par(){if(view!='landing')return;document.querySelectorAll('.fl').forEach(e=>{e.style.translate=`${(mx*e.dataset.d*80).toFixed(1)}px ${(-scrollY*e.dataset.d*.4).toFixed(1)}px`})}
+function fx(){const m=$('#main');m.classList.toggle('fx',view=='landing');if(view!='landing')return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});m.querySelectorAll('.rv').forEach(x=>io.observe(x));par()}
+addEventListener('scroll',par,{passive:true});addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;par()});
 function go(v){view=v;R();scrollTo(0,0)}
 function login(u){me=u;D.session=u.id;save();if(location.hash.startsWith('#/pedido/')){route();return}go(isA()?'dash':'landing')}
 function route(){const m=location.hash.match(/#\/pedido\/(LT-\d+)/);if(!m)return;if(!me){toast('Ingresá para ver el pedido '+m[1]);return go('login')}

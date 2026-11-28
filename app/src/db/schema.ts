@@ -1,0 +1,162 @@
+import { pgTable, text, integer, boolean, timestamp, jsonb, uuid } from 'drizzle-orm/pg-core'
+
+const id = () => uuid('id').primaryKey().defaultRandom()
+const createdAt = () => timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
+
+export type Appearance = { theme?: string; font?: string; c1?: string; c2?: string; cbg?: string }
+export const ORDER_STATUSES = ['Nuevo', 'Seña recibida', 'Pago completo recibido', 'En producción', 'Listo', 'Entregado', 'Cancelado'] as const
+export type OrderStatus = (typeof ORDER_STATUSES)[number]
+
+export const users = pgTable('users', {
+  id: id(),
+  name: text('name').notNull(),
+  email: text('email').notNull().unique(),
+  passwordHash: text('password_hash').notNull(),
+  role: text('role').$type<'client' | 'admin'>().notNull().default('client'),
+  newsletterOptIn: boolean('newsletter_opt_in').notNull().default(false),
+  appearance: jsonb('appearance').$type<Appearance>().notNull().default({}),
+  createdAt: createdAt(),
+})
+
+export const passwordResets = pgTable('password_resets', {
+  id: id(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  tokenHash: text('token_hash').notNull().unique(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  usedAt: timestamp('used_at', { withTimezone: true }),
+  createdAt: createdAt(),
+})
+
+// Una sola fila (id = 1) con los ajustes del estudio
+export const settings = pgTable('settings', {
+  id: integer('id').primaryKey().default(1),
+  studio: text('studio').notNull().default('Lucid Touch'),
+  adminEmail: text('admin_email').notNull().default(''),
+  whatsapp: text('whatsapp').notNull().default(''),
+  alias: text('alias').notNull().default(''),
+  senaPct: integer('sena_pct').notNull().default(50),
+  plazoDias: integer('plazo_dias').notNull().default(15),
+  notifyRegister: boolean('notify_register').notNull().default(true),
+  notifyOrder: boolean('notify_order').notNull().default(true),
+  notifySupport: boolean('notify_support').notNull().default(true),
+  notifyClient: boolean('notify_client').notNull().default(true),
+})
+
+// Lista de precios: el ítem base (set liso) + extras
+export const priceItems = pgTable('price_items', {
+  id: id(),
+  key: text('key').notNull().unique(),
+  name: text('name').notNull(),
+  price: integer('price').notNull(),
+  isBase: boolean('is_base').notNull().default(false),
+  sort: integer('sort').notNull().default(0),
+  active: boolean('active').notNull().default(true),
+})
+
+export const products = pgTable('products', {
+  id: id(),
+  name: text('name').notNull(),
+  description: text('description').notNull().default(''),
+  price: integer('price').notNull(),
+  emoji: text('emoji').notNull().default('💅'),
+  imageUrl: text('image_url'),
+  promo: boolean('promo').notNull().default(false),
+  sort: integer('sort').notNull().default(0),
+  active: boolean('active').notNull().default(true),
+})
+
+// Configuración editable del inicio (textos, orden de secciones, banner, etc.)
+export const landing = pgTable('landing', {
+  id: integer('id').primaryKey().default(1),
+  config: jsonb('config').$type<Record<string, unknown>>().notNull().default({}),
+})
+
+export const orders = pgTable('orders', {
+  id: id(),
+  number: integer('number').notNull().unique().generatedAlwaysAsIdentity(), // LT-0001
+  userId: uuid('user_id').notNull().references(() => users.id),
+  shape: text('shape').notNull(),
+  color: text('color').notNull(),
+  extras: jsonb('extras').$type<string[]>().notNull().default([]),
+  sizes: jsonb('sizes').$type<number[]>().notNull().default([]),
+  method: text('method').notNull(),
+  note: text('note').notNull().default(''),
+  dueDate: text('due_date'),
+  status: text('status').$type<OrderStatus>().notNull().default('Nuevo'),
+  total: integer('total').notNull(),
+  paid: integer('paid').notNull().default(0),
+  productName: text('product_name'),
+  referenceImageUrl: text('reference_image_url'),
+  createdAt: createdAt(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+export const orderLines = pgTable('order_lines', {
+  id: id(),
+  orderId: uuid('order_id').notNull().references(() => orders.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(),
+  price: integer('price').notNull(),
+})
+
+export const orderEvents = pgTable('order_events', {
+  id: id(),
+  orderId: uuid('order_id').notNull().references(() => orders.id, { onDelete: 'cascade' }),
+  status: text('status').notNull(),
+  createdAt: createdAt(),
+})
+
+export const boards = pgTable('boards', {
+  id: id(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(),
+  createdAt: createdAt(),
+})
+
+export const boardCards = pgTable('board_cards', {
+  id: id(),
+  boardId: uuid('board_id').notNull().references(() => boards.id, { onDelete: 'cascade' }),
+  type: text('type').$type<'img' | 'link' | 'note' | 'color' | 'gen'>().notNull(),
+  text: text('text'),
+  imageUrl: text('image_url'),
+  data: jsonb('data').$type<Record<string, unknown>>(),
+  x: integer('x').notNull().default(0),
+  y: integer('y').notNull().default(0),
+  createdAt: createdAt(),
+})
+
+export const campaigns = pgTable('campaigns', {
+  id: id(),
+  subject: text('subject').notNull(),
+  body: text('body').notNull(),
+  imageUrl: text('image_url'),
+  link: text('link'),
+  recipientCount: integer('recipient_count').notNull().default(0),
+  createdAt: createdAt(),
+})
+
+export const emailTemplates = pgTable('email_templates', {
+  key: text('key').primaryKey(),
+  subject: text('subject').notNull(),
+  body: text('body').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+export const emailLogs = pgTable('email_logs', {
+  id: id(),
+  toEmail: text('to_email').notNull(),
+  subject: text('subject').notNull(),
+  body: text('body').notNull(),
+  link: text('link'),
+  campaignId: uuid('campaign_id').references(() => campaigns.id, { onDelete: 'set null' }),
+  status: text('status').$type<'sent' | 'logged' | 'failed'>().notNull(),
+  error: text('error'),
+  createdAt: createdAt(),
+})
+
+export const supportTickets = pgTable('support_tickets', {
+  id: id(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  message: text('message').notNull(),
+  resolved: boolean('resolved').notNull().default(false),
+  createdAt: createdAt(),
+})

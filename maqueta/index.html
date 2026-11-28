@@ -2,9 +2,9 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lucid Touch · Maqueta</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=VT323&family=Quicksand:wght@500;700&family=Pacifico&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=VT323&family=Pixelify+Sans:wght@400;700&family=Quicksand:wght@500;700&family=Pacifico&family=Orbitron:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--a:#f4a8c7;--a2:#c9c6f5;--bg:#fff6fa;--ink:#5b4a55;--f:'Quicksand',sans-serif}
+:root{--a:#f4a8c7;--a2:#c9c6f5;--bg:#fff6fa;--ink:#5b4a55;--f:'Pixelify Sans','Quicksand',sans-serif}
 :root[data-t=lila]{--a:#b9a7f0;--a2:#f4a8c7;--bg:#f6f3ff}
 :root[data-t=menta]{--a:#8fd8c0;--a2:#c9c6f5;--bg:#f1fcf8}
 :root[data-t=negro]{--a:#e7a3ff;--a2:#8fd8f0;--bg:#241d2c;--ink:#f2e9f7}
@@ -82,6 +82,29 @@ details{border-bottom:1px dashed #0002;padding:6px 0;font-size:14px}summary{curs
 @keyframes flo{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(calc(var(--r,0deg) + 7deg))}}
 @keyframes chIn{to{opacity:1;transform:none;filter:none}}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes mq{to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .ch,.hero p,.hero .btn,.fx .rv{opacity:1!important;transform:none!important;filter:none!important}}
+
+/* ===== estilo retro kawaii: ventanitas, papel cuadriculado ===== */
+#app{background-color:var(--bg);background-image:linear-gradient(color-mix(in srgb,var(--a) 24%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--a) 24%,transparent) 1px,transparent 1px);background-size:22px 22px}
+.card{background:#fffdf6;border:2px solid var(--a);border-radius:14px;box-shadow:4px 4px 0 var(--a2);overflow:hidden}
+.card>h2:first-child{display:flex;justify-content:flex-start;gap:6px;align-items:center;margin:-14px -14px 12px;padding:6px 10px;background:linear-gradient(90deg,var(--a),var(--a2));color:#fff;font-family:var(--f);font-size:15px;font-weight:700;letter-spacing:0;text-shadow:0 1px 0 #0003}
+.card>h2:first-child::after{content:'_ □ ✕';margin-left:auto;background:#fff;color:var(--a);padding:0 6px;border-radius:4px;font-size:11px;letter-spacing:4px;text-shadow:none}
+.card>h2:first-child span{background:none;padding:0;color:#fff}.card>h2:first-child span::before{content:'✦ '}
+.btn{background:var(--a);border:2px solid #fff;box-shadow:0 0 0 2px var(--a),3px 3px 0 2px var(--a2);font-family:var(--f);text-shadow:0 1px 0 #0002}
+.btn.ghost{background:#fffdf6;color:color-mix(in srgb,var(--a) 65%,#3a2030);border:2px dashed var(--a);box-shadow:none;text-shadow:none}
+.btn.wa{background:#25d366;box-shadow:0 0 0 2px #25d366,3px 3px 0 2px #b8f0cd}.btn.red{background:#e86a8a;box-shadow:0 0 0 2px #e86a8a}
+.chip{background:#ffeaf3;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--a);color:color-mix(in srgb,var(--a) 62%,#3a2030);font-family:var(--f)}.chip.on{background:var(--a);color:#fff}
+input,select,textarea{border:2px dashed var(--a);background:#fffdf6;border-radius:12px}input[type=color]{padding:0;height:34px}
+.prod{background:#ffeaf3;border:2px solid #fff;box-shadow:0 0 0 2px var(--a),4px 4px 0 2px var(--a2);border-radius:34px 34px 16px 16px;text-align:center}
+.prod .ph{margin:8px 8px 0;border-radius:28px 28px 18px 18px}
+.mq{background:var(--a);color:#fff;border:0;margin:12px -16px;padding:7px 0;font-family:var(--f);font-size:13px;text-transform:uppercase;letter-spacing:1px;text-shadow:0 1px 0 #0002}
+.hero{border:2px solid var(--a);border-radius:16px;box-shadow:5px 5px 0 var(--a2);padding-top:64px}.hero::before{opacity:.28}
+.hero>.tb{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:linear-gradient(90deg,var(--a),var(--a2));color:#fff;font-size:13px;text-align:left;text-shadow:0 1px 0 #0003}
+.tb i{font-style:normal;background:#fff;color:var(--a);padding:0 6px;border-radius:4px;letter-spacing:4px;font-size:11px;text-shadow:none}
+.promo{border:2px dashed #fff;box-shadow:0 0 0 2px var(--a),3px 3px 0 2px var(--a2)}
+.nails{background:#ffeaf3;border:2px dashed var(--a)}
+nav{background:#fffdf6;border-top:2px solid var(--a)}nav button{font-family:var(--f)}
+.mail{border:2px dashed var(--a);border-left:2px dashed var(--a);background:#fffdf6}.toast{font-family:var(--f);border:2px solid var(--a);background:#fffdf6;color:#5b4a55}
+.pill{border-radius:6px}.logo{text-shadow:2px 2px 0 var(--a2)}
 </style></head><body>
 <div id="app"><header id="hd"></header><main id="main"></main><nav id="nav" style="display:none"></nav></div>
 <div id="toast" class="toast" style="display:none"></div>
@@ -125,10 +148,10 @@ function mailHTML(m,adm){const c=m.cid&&D.news.find(n=>n.id==m.cid);return `<div
 function emailPrev(subj,body,img,link,name){return `<div class="mail" style="border-left:0;border:2px solid var(--a2)"><span class="note">Vista previa del email · ${esc(D.settings.studio)} → ${esc(name)}</span><br><b>${esc(fill(subj||'(sin asunto)',{nombre:name}))}</b>${img?`<img src="${img}" style="width:100%;border-radius:10px;margin:6px 0;display:block">`:''}<br>${esc(fill(body||'(sin texto)',{nombre:name})).replace(/\n/g,'<br>')}<br><span class="btn sm" style="margin-top:8px">Ver en la app</span> <span class="note">${esc(link||appLink())}</span></div>`}
 function notifyAdmin(k,subj,body,link){if(D.settings[k])mail(D.settings.email,subj,body,link)}
 const appLink=()=>location.href.split('#')[0];
-function themeBlock(){const T=[['rosa','rosa'],['lila','lila'],['menta','menta'],['negro','noche']],Fo=[['suave',"'Quicksand'"],['pixel',"'VT323'"],['cursiva',"'Pacifico'"],['y2k',"'Orbitron'"]];
+function themeBlock(){const T=[['rosa','rosa'],['lila','lila'],['menta','menta'],['negro','noche']],Fo=[['retro',"'Pixelify Sans'"],['suave',"'Quicksand'"],['pixel',"'VT323'"],['cursiva',"'Pacifico'"],['y2k',"'Orbitron'"]];
  return `<p class="note">Tema</p><div class="chips">${T.map(t=>`<button class="chip ${(me.theme||'rosa')==t[0]&&!me.c1?'on':''}" data-a="theme" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>
  <p class="note" style="margin-top:8px">Colores propios</p><div class="row"><span>Color principal</span><input type="color" data-i="col:c1" value="${me.c1||'#f4a8c7'}"></div><div class="row"><span>Color secundario</span><input type="color" data-i="col:c2" value="${me.c2||'#c9c6f5'}"></div><div class="row"><span>Fondo</span><input type="color" data-i="col:cbg" value="${me.cbg||'#fff6fa'}"></div>
- <p class="note" style="margin-top:8px">Letra</p><div class="chips">${Fo.map(x=>`<button class="chip ${me.font==x[1]?'on':''}" data-a="font" data-v="${x[1]}" style="font-family:${x[1]}">${x[0]}</button>`).join('')}</div><button class="btn sm ghost" style="margin-top:8px" data-a="resetTheme">Volver al estilo original</button>`}
+ <p class="note" style="margin-top:8px">Letra</p><div class="chips">${Fo.map(x=>`<button class="chip ${(me.font||"'Pixelify Sans'")==x[1]?'on':''}" data-a="font" data-v="${x[1]}" style="font-family:${x[1]}">${x[0]}</button>`).join('')}</div><button class="btn sm ghost" style="margin-top:8px" data-a="resetTheme">Volver al estilo original</button>`}
 function mail(to,subj,body,link,q,cid){D.mails.unshift({id:Date.now()+Math.random(),to,subj,body,link:link||'',cid:cid||0,t:new Date().toISOString()});save();if(!q)toast('📧 Email enviado a '+to+': '+subj)}
 
 /* ---------- dibujo de uñas ---------- */
@@ -188,8 +211,8 @@ function heroFX(){let h='';for(let i=0;i<22;i++)h+=`<i class="star" style="left:
  const N=(sh,c,on,st,d,r)=>`<svg viewBox="0 0 40 60" class="fl" data-d="${d}" style="${st};--r:${r}deg">${DEFS}${nailG(sh,c,on,'fx'+(++uidc))}</svg>`;
  return h+N('almendra','#f6b8d1',['french','stones'],'left:4%;top:12%;width:54px',.12,-14)+N('coffin','#c9c6f5',['chrome'],'right:5%;top:8%;width:60px;animation-delay:-2s',.2,12)+N('stiletto','#d94f7a',['big'],'left:9%;bottom:8%;width:46px;animation-delay:-4s',.28,10)+N('redonda','#ffffff',['stones','chains'],'right:10%;bottom:10%;width:50px;animation-delay:-1s',.16,-8)
  +'<i class="fl orb" data-d=".1" style="left:30%;top:4%"></i><i class="fl orb" data-d=".24" style="right:26%;bottom:3%;width:22px;height:22px;animation-delay:-3s"></i><i class="fl" data-d=".18" style="left:86%;top:60%;font-size:24px;animation-delay:-2.5s">🎀</i><i class="fl" data-d=".14" style="left:2%;top:50%;font-size:20px;animation-delay:-1.5s">💎</i>'}
-function marquee(ed){if(ed)return'';const t=`✦ press on ✦ hechas a mano ✦ ${esc(D.settings.studio)} ✦ tu estilo, tu talle ✦ `;return `<div class="mq"><span>${t.repeat(3)}</span></div>`}
-function landingHTML(ed){const hero=`<div class="hero ${D.land.heroBg}" style="background:${HB[D.land.heroBg]||HB.rosa};${D.land.heroBg=='noche'?'color:#fff':''}"><div class="fx-layer">${heroFX()}</div><h1>${titleFX(D.land.title)}</h1><p>${esc(D.land.sub)}</p>${me&&!ed?`<button class="btn" data-a="nav" data-v="${isA()?'dash':'pedido'}">${isA()?'Ir a mi panel':'💅 Armar mi pedido'}</button>`:`<button class="btn" ${ed?'':'data-a="nav" data-v="register"'}>Crear mi cuenta</button><button class="btn ghost" ${ed?'':'data-a="nav" data-v="login"'}>Ya tengo cuenta</button>`}</div>`;
+function marquee(ed){if(ed)return'';const t=`✦ uñas únicas ✦ hechas a medida ✦ envíos y entregas ✦ ${esc(D.settings.studio)} ✦ diseños personalizados `;return `<div class="mq"><span>${t.repeat(3)}</span></div>`}
+function landingHTML(ed){const hero=`<div class="hero ${D.land.heroBg}" style="background:${HB[D.land.heroBg]||HB.rosa};${D.land.heroBg=='noche'?'color:#fff':''}"><div class="fx-layer">${heroFX()}</div><div class="tb">✦ ${esc(D.settings.studio)}.exe <i>_ □ ✕</i></div><h1>${titleFX(D.land.title)}</h1><p>${esc(D.land.sub)}</p>${me&&!ed?`<button class="btn" data-a="nav" data-v="${isA()?'dash':'pedido'}">${isA()?'Ir a mi panel':'💅 Armar mi pedido'}</button>`:`<button class="btn" ${ed?'':'data-a="nav" data-v="register"'}>Crear mi cuenta</button><button class="btn ghost" ${ed?'':'data-a="nav" data-v="login"'}>Ya tengo cuenta</button>`}</div>`;
  return hero+marquee(ed)+D.land.order.map(k=>{const hid=D.land.hide.includes(k);if(!ed&&hid)return'';const h=BL[k](ed);return ed?`<div style="outline:2px dashed var(--a);border-radius:20px;margin:8px 0;${hid?'opacity:.4':''}"><div class="mv"><span class="note" style="flex:1">${SEC[k]}${hid?' (oculta)':''}</span><button data-a="hideSec" data-v="${k}">${hid?'👁 mostrar':'🙈 ocultar'}</button><button data-a="mvSec" data-v="${k}:-1">▲</button><button data-a="mvSec" data-v="${k}:1">▼</button></div>${h}</div>`:h}).join('')}
 V.landing=()=>landingHTML(0);
 const authFoot=`<p class="note" style="text-align:center"><a href="#" data-a="nav" data-v="landing">← volver al inicio</a></p>`;

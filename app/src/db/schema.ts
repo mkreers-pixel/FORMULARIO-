@@ -53,9 +53,17 @@ export const priceItems = pgTable('price_items', {
   active: boolean('active').notNull().default(true),
 })
 
+export const categories = pgTable('categories', {
+  id: id(),
+  name: text('name').notNull(),
+  sort: integer('sort').notNull().default(0),
+  active: boolean('active').notNull().default(true),
+})
+
 export const products = pgTable('products', {
   id: id(),
   name: text('name').notNull(),
+  categoryId: uuid('category_id').references(() => categories.id, { onDelete: 'set null' }),
   description: text('description').notNull().default(''),
   price: integer('price').notNull(),
   emoji: text('emoji').notNull().default('💅'),
@@ -65,10 +73,19 @@ export const products = pgTable('products', {
   active: boolean('active').notNull().default(true),
 })
 
-// Configuración editable del inicio (textos, orden de secciones, banner, etc.)
-export const landing = pgTable('landing', {
-  id: integer('id').primaryKey().default(1),
-  config: jsonb('config').$type<Record<string, unknown>>().notNull().default({}),
+// Contenido editable del sitio: 'landing' (textos, banner, orden de secciones) y 'sizeGuide' (tabla de talles)
+export const siteContent = pgTable('site_content', {
+  key: text('key').primaryKey(),
+  value: jsonb('value').$type<Record<string, unknown>>().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+export const faqs = pgTable('faqs', {
+  id: id(),
+  question: text('question').notNull(),
+  answer: text('answer').notNull(),
+  sort: integer('sort').notNull().default(0),
+  active: boolean('active').notNull().default(true),
 })
 
 export const orders = pgTable('orders', {

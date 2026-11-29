@@ -129,21 +129,45 @@ describe('IA (Gemini)', () => {
     expect((init.headers as Record<string, string>)['x-goog-api-key']).toBe('k')
     expect(String(init.body)).toContain('french: French')
   })
-  it('genera un diseño con el tablero y las referencias, y guarda la imagen como suya', async () => {
+  const IMG = { inlineData: { mimeType: 'image/png', data: PNG.toString('base64') } }
+  const brief = { aesthetic: 'coquette', palette: ['#f6b8d1', '#ffffff', '#e8a0bf'], finish: 'glossy', decorations: 'tiny 3D bows and pearls', shape: 'almond', description: 'Pastel pink coquette almond nails with 3D bows' }
+  const imageCall = (f: { gen: () => unknown[] }) => f.gen().find((c) => String((c as [string])[0]).includes('flash-image:generateContent')) as unknown as [string, RequestInit]
+  const textCall = (f: { gen: () => unknown[] }) => f.gen().find((c) => String((c as [string])[0]).includes('3.8-flash:generateContent')) as unknown as [string, RequestInit]
+  const count = (body: string, needle: string) => body.split(needle).length - 1
+
+  it('genera en dos pasos: ficha de estilo con las imágenes del tablero y luego la imagen', async () => {
     process.env.GEMINI_API_KEY = 'k'
-    const f = gemini(() => ok([{ text: 'listo' }, { inlineData: { mimeType: 'image/png', data: PNG.toString('base64') } }]))
+    const f = gemini((url) => (url.includes('flash-image') ? ok([{ text: 'listo' }, IMG]) : ok([{ text: JSON.stringify(brief) }])))
     const b = (await json(await boards.POST(post('/x', { name: 'Moños' }, sofi), ctx))).board
     await cards.POST(post('/x', { type: 'note', text: 'moños 3D chiquitos' }, sofi), idCtx(b.id))
-    const ref = (await upload(sofi)).url
-    const r = await design(post('/x', { prompt: 'almendra rosa pastel con french', boardId: b.id, referenceUrls: [ref] }, sofi), ctx)
+    await cards.POST(post('/x', { type: 'color', text: '#f6b8d1' }, sofi), idCtx(b.id))
+    for (let i = 0; i < 2; i++) await cards.POST(post('/x', { type: 'img', imageUrl: (await upload(sofi)).url }, sofi), idCtx(b.id))
+    // La clienta NO marcó referencias: igual se usan las imágenes del tablero
+    const r = await design(post('/x', { prompt: 'almendra rosa pastel con french', boardId: b.id }, sofi), ctx)
     expect(r.status).toBe(200)
     const d = await json(r)
     expect(d.imageUrl).toMatch(/^\/api\/uploads\//)
     expect(d.remaining).toBe(4)
-    const body = String((f.gen()[0] as unknown as [string, RequestInit])[1].body)
-    expect(body).toContain('moños 3D chiquitos')
-    expect(body).toContain('almendra rosa pastel')
-    expect((f.gen()[0] as unknown as [string])[0]).toContain('gemini-3.1-flash-image:generateContent')
+    const t1 = String(textCall(f)[1].body)
+    expect(t1).toContain('moños 3D chiquitos')
+    expect(t1).toContain('almendra rosa pastel')
+    expect(count(t1, '"inlineData"')).toBe(2)
+    const t2 = String(imageCall(f)[1].body)
+    expect(t2).toContain('#f6b8d1, #ffffff, #e8a0bf') // la paleta de la ficha viaja a la imagen
+    expect(t2).toContain('tiny 3D bows and pearls')
+    expect(t2).toContain('MUST clearly match')
+    expect(t2).not.toContain('no las copies')
+    expect(count(t2, '"inlineData"')).toBe(2)
+  })
+  it('si la ficha de estilo falla, igual genera la imagen; sin tablero ni notas no hace el paso 1', async () => {
+    process.env.GEMINI_API_KEY = 'k'
+    const f = gemini((url) => (url.includes('flash-image') ? ok([IMG]) : new Response('boom', { status: 500 })))
+    const b = (await json(await boards.POST(post('/x', { name: 'Y2K' }, sofi), ctx))).board
+    await cards.POST(post('/x', { type: 'note', text: 'cromo' }, sofi), idCtx(b.id))
+    expect((await design(post('/x', { prompt: 'cromo espejado', boardId: b.id }, sofi), ctx)).status).toBe(200)
+    const g = gemini(() => ok([IMG]))
+    expect((await design(post('/x', { prompt: 'liso rojo' }, sofi), ctx)).status).toBe(200)
+    expect(g.gen()).toHaveLength(1) // solo la generación de imagen
   })
   it('respeta el límite diario y lo devuelve si la IA falla', async () => {
     process.env.GEMINI_API_KEY = 'k'

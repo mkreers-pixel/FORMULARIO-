@@ -82,12 +82,60 @@ ${extras.map((e) => `  ${e.key}: ${e.name}`).join('\n')}
   return { ...a, extras: [...new Set(a.extras.filter((k) => keys.includes(k)))] } // descarta claves inventadas
 }
 
-/** Genera una imagen de diseño de uñas a partir de un texto, el contexto del tablero y fotos de referencia. */
-export async function generateDesign(prompt: string, boardContext: string, refs: Img[]): Promise<Img> {
-  const instruction = `Generá una imagen de un set de uñas press-on: 5 uñas visibles, vista desde arriba, sobre un fondo liso y claro, estilo foto de catálogo, sin texto ni marcas de agua.
-Diseño pedido: ${prompt}
-${boardContext ? `Inspiración del tablero de la clienta: ${boardContext}\n` : ''}${refs.length ? 'Las imágenes adjuntas son solo inspiración de estilo, colores y decoración; no las copies exactamente.' : ''}`
-  const data = await call('image', { contents: [{ role: 'user', parts: [{ text: instruction }, ...refs.map(inline)] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } })
+const briefSchema = z.object({
+  aesthetic: z.string().max(120).catch(''),
+  palette: z.array(z.string().regex(/^#[0-9a-fA-F]{6}$/)).max(6).catch([]),
+  finish: z.string().max(120).catch(''),
+  decorations: z.string().max(300).catch(''),
+  shape: z.string().max(60).catch(''),
+  description: z.string().max(600).catch(''),
+})
+export type Brief = z.infer<typeof briefSchema>
+
+/**
+ * Paso 1: la IA mira las imágenes del tablero (y las notas y colores) y las convierte en una ficha de estilo precisa:
+ * estética, paleta de colores exacta, acabado y decoraciones. Con esa ficha el paso 2 respeta mucho mejor el estilo.
+ * Si falla, la generación sigue igual sin la ficha.
+ */
+export async function describeInspiration(prompt: string, notes: string[], colors: string[], refs: Img[]): Promise<Brief | null> {
+  if (!refs.length && !notes.length && !colors.length) return null
+  const instruction = `You are an expert nail artist. A customer wants a custom set of press-on nails.
+Customer request: ${prompt}
+${notes.length ? `Customer notes: ${notes.join('; ')}\n` : ''}${colors.length ? `Colors the customer saved: ${colors.join(', ')}\n` : ''}${refs.length ? 'The attached images are the customer\'s inspiration board. Study them carefully.\n' : ''}
+Write a precise style brief for a designer, combining the inspiration images and the request (the request wins if they conflict). Answer ONLY in JSON:
+- aesthetic: the style (e.g. coquette, y2k, kawaii, minimalist, chrome glam)
+- palette: 3 to 5 dominant colors as #rrggbb, taken from the images and saved colors
+- finish: glossy, matte, jelly, chrome, glitter, velvet…
+- decorations: exact decorations seen (3D bows, rhinestones, charms, french tips, hand-painted art, chains…)
+- shape: nail shape (almond, coffin, square, round, stiletto)
+- description: 1-2 sentences in English describing the final nail set to generate.`
+  try {
+    const data = await call('text', {
+      contents: [{ role: 'user', parts: [{ text: instruction }, ...refs.map(inline)] }],
+      generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { aesthetic: { type: 'STRING' }, palette: { type: 'ARRAY', items: { type: 'STRING' } }, finish: { type: 'STRING' }, decorations: { type: 'STRING' }, shape: { type: 'STRING' }, description: { type: 'STRING' } }, required: ['aesthetic', 'palette', 'description'] } },
+    })
+    const raw = data.candidates?.[0]?.content?.parts?.find((p) => p.text)?.text
+    return raw ? briefSchema.parse(JSON.parse(raw)) : null
+  } catch { return null }
+}
+
+/** Paso 2: genera la imagen con el pedido, la ficha de estilo y las imágenes del tablero como guía principal. */
+export async function generateDesign(prompt: string, brief: Brief | null, refs: Img[]): Promise<Img> {
+  const lines = [
+    'Create a professional catalog photo of a set of 5 press-on nails: flat lay, top-down view, on a clean soft light background, soft studio lighting. No hands, no text, no watermark.',
+    `CUSTOMER REQUEST (most important, follow it closely): ${prompt}`,
+  ]
+  if (brief) {
+    lines.push('STYLE BRIEF taken from the customer\'s inspiration board:')
+    if (brief.description) lines.push(`- Overall: ${brief.description}`)
+    if (brief.aesthetic) lines.push(`- Aesthetic: ${brief.aesthetic}`)
+    if (brief.palette.length) lines.push(`- Color palette (use these exact colors): ${brief.palette.join(', ')}`)
+    if (brief.finish) lines.push(`- Finish: ${brief.finish}`)
+    if (brief.decorations) lines.push(`- Decorations: ${brief.decorations}`)
+    if (brief.shape) lines.push(`- Nail shape: ${brief.shape}`)
+  }
+  if (refs.length) lines.push('The attached images are the customer\'s inspiration. The result MUST clearly match their color palette, finish and decorative style. Do not produce a generic design.')
+  const data = await call('image', { contents: [{ role: 'user', parts: [{ text: lines.join('\n') }, ...refs.map(inline)] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } })
   const parts = data.candidates?.[0]?.content?.parts ?? []
   for (const p of parts) {
     const d = p.inlineData ?? (p.inline_data ? { mimeType: p.inline_data.mime_type, data: p.inline_data.data } : null)

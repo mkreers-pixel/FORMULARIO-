@@ -137,7 +137,7 @@ let B={shape:'almendra',color:'#f6b8d1',on:['stones'],size:[4,3,4,5,6,6,5,4,3,4]
 
 /* ---------- datos ---------- */
 function lines(P,on,prod){const L=[];if(prod)L.push({n:'Producto: '+prod.name,p:prod.price});else L.push({n:P[0].n,p:P[0].p});P.slice(1).forEach(p=>{if(on.includes(p.id))L.push({n:p.n,p:p.p})});return L}
-const api=async(method,path,data)=>{const o={method,credentials:'same-origin',headers:{}};if(data!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(data)}const r=await fetch(path,o);let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||'Algo salió mal ('+r.status+')');return j};
+const api=async(method,path,data)=>{const o={method,credentials:'same-origin',headers:{},signal:AbortSignal.timeout(25000)};if(data!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(data)}const r=await fetch(path,o);let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||'Algo salió mal ('+r.status+')');return j};
 const ZERO_D=()=>({users:[],orders:[],prices:[],products:[],cats:[],faqs:[],sizeGuide:{title:'',intro:'',steps:[],tip:'',table:[]},land:{title:'',sub:'',heroBg:'kawaii',heroImg:'',promo:'',promoOn:false,promoImg:'',hide:[],order:['promo','steps','catalog','faq','pay'],stepsTitle:'',catTitle:'',faqTitle:'',payTitle:'',payExtra:'',steps:[]},settings:{studio:'Lucid Touch',email:'',wa:'',alias:'',sena:50,plazo:15,nReg:true,nOrd:true,nSup:true,nCli:true,ai:5},boards:[],mails:[],news:[],tickets:[],tpl:{},metrics:null});
 const mapO=o=>({id:o.code,uid:o.userId,shape:o.shape,color:o.color,on:o.extras,size:o.sizes,method:o.method,lines:o.lines.map(l=>({n:l.name,p:l.price})),total:o.total,paid:o.paid,status:o.status,created:o.createdAt,due:o.dueDate||'',hist:o.events.map(e=>({s:e.status,t:e.at})),note:o.note,ref:o.referenceImageUrl||''});
 const putOrder=ord=>{const o=mapO(ord),i=D.orders.findIndex(x=>x.id==o.id);i<0?D.orders.unshift(o):D.orders[i]=o;return o};
@@ -445,7 +445,7 @@ document.addEventListener('pointerup',()=>{if(!dr)return;const c=bd().cards.find
 
 /* ---------- arranque ---------- */
 (async function boot(){D=ZERO_D();
- try{await loadSite()}catch(e){document.body.innerHTML='<p style="padding:30px;font-family:sans-serif">No se pudo cargar la app. Probá de nuevo en un momento.</p>';return}
+ try{await loadSite()}catch(e){document.body.innerHTML='<p style="padding:30px;font-family:sans-serif">No se pudo cargar la app. Probá de nuevo en un momento.<br><small>'+String(e.message||e)+'</small></p>';return}
  try{const r=await api('GET','/api/auth/me');me=mapMe(r.user);D.users=[me];await (isA()?loadAdmin():loadClient())}catch(e){me=null}
  if(location.pathname=='/reset'){S.token=new URLSearchParams(location.search).get('token')||'';view='reset'}
  R();route()})();

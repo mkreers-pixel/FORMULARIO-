@@ -36,7 +36,7 @@ describe('crear pedido', () => {
     expect(o.lines.map((l: { name: string }) => l.name)).toEqual(['Base lisa', 'French', 'Piedritas'])
     expect(o.events.map((e: { status: string }) => e.status)).toEqual(['Nuevo'])
     const l = await mails()
-    expect(l.find((m) => m.toEmail === 'sofi@x.com' && m.subject.includes('LT-0001'))).toBeTruthy()
+    expect(l.find((m) => m.toEmail === 'sofi@x.com' && m.subject.includes('LT-0001'))?.link).toBe('http://app.test') // el email a la clienta lleva el botón
     const adminMail = l.find((m) => m.toEmail === 'ameli@x.com' && m.subject.includes('Nuevo pedido'))
     expect(adminMail?.link).toBe('http://app.test/pedido/LT-0001')
   })

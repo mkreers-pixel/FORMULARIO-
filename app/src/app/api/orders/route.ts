@@ -6,6 +6,7 @@ import { SHAPES, METHODS } from '@/lib/content'
 import { imageUrlSchema, assertImageAllowed } from '@/lib/uploads'
 import { hydrate, priceOrder, selectOrders, orderLink, orderCode, money, STATUSES } from '@/lib/orders'
 import { sendTemplate, notifyAdmin } from '@/lib/mail'
+import { env } from '@/lib/env'
 
 const schema = z.object({
   shape: z.enum(SHAPES),
@@ -31,7 +32,7 @@ export const POST = handler(async (req) => {
     return o
   })
   const code = orderCode(order.number)
-  await sendTemplate('order', me.email, { nombre: me.name, pedido: code, total: money(order.total), pago: order.method })
+  await sendTemplate('order', me.email, { nombre: me.name, pedido: code, total: money(order.total), pago: order.method }, env.appUrl, 'Ver mi pedido')
   await notifyAdmin('order', `Nuevo pedido ${code} de ${me.name}`, `${me.name} pidió ${order.shape} por ${money(order.total)} · pago: ${order.method} · entrega: ${order.dueDate ?? 'a coordinar'}.`, orderLink(order.number))
   const [full] = await hydrate(await selectOrders().where(eq(orders.id, order.id)))
   return Response.json({ order: full }, { status: 201 })

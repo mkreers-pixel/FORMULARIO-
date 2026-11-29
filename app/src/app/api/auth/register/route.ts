@@ -4,6 +4,7 @@ import { db, users } from '@/db'
 import { handler, body, HttpError, rateLimit, clientIp } from '@/lib/http'
 import { hashPassword, sessionCookie, publicUser } from '@/lib/auth'
 import { sendTemplate, notifyAdmin } from '@/lib/mail'
+import { env } from '@/lib/env'
 
 const schema = z.object({
   name: z.string().trim().min(1).max(60),
@@ -19,7 +20,7 @@ export const POST = handler(async (req) => {
   const [exists] = await db.select({ id: users.id }).from(users).where(eq(users.email, d.email))
   if (exists) throw new HttpError(409, 'Ese email ya tiene cuenta')
   const [u] = await db.insert(users).values({ name: d.name, email: d.email, passwordHash: await hashPassword(d.password), newsletterOptIn: d.newsletter }).returning()
-  await sendTemplate('welcome', u.email, { nombre: u.name })
+  await sendTemplate('welcome', u.email, { nombre: u.name }, env.appUrl, 'Armar mi pedido')
   await notifyAdmin('register', `Nueva clienta registrada: ${u.name}`, `${u.name} (${u.email}) se registró en la app.`)
   return new Response(JSON.stringify({ user: publicUser(u) }), { status: 201, headers: { 'Content-Type': 'application/json', 'Set-Cookie': await sessionCookie(u) } })
 })

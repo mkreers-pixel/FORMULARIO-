@@ -59,6 +59,8 @@ describe('plantillas de email', () => {
   it('manda una prueba a la admin, valida la plantilla y exige ser admin', async () => {
     expect((await templateTest.POST(post('/x', {}, admin), { params: Promise.resolve({ key: 'order' }) })).status).toBe(200)
     expect((await mails()).find((m) => m.toEmail === 'ameli@x.com' && m.subject.includes('LT-0001'))).toBeTruthy()
+    await templateTest.POST(post('/x', {}, admin), { params: Promise.resolve({ key: 'reset' }) })
+    expect((await mails()).find((m) => m.subject.includes('contraseña'))?.link).toBe('http://app.test/reset?token=ejemplo-de-prueba') // la prueba muestra el botón
     expect((await templateTest.POST(post('/x', {}, admin), { params: Promise.resolve({ key: 'otra' }) })).status).toBe(404)
     expect((await template.PUT(post('/x', { subject: '', body: 'x' }, admin, 'PUT'), { params: Promise.resolve({ key: 'order' }) })).status).toBe(400)
     expect((await template.PUT(post('/x', { subject: 'a', body: 'b' }, sofi, 'PUT'), { params: Promise.resolve({ key: 'order' }) })).status).toBe(403)

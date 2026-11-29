@@ -4,6 +4,7 @@ import { db, orders, orderEvents } from '@/db'
 import { handler, body, requireUser, HttpError } from '@/lib/http'
 import { hydrate, selectOrders, orderWhere, orderCode, money, isStatus, STATUSES } from '@/lib/orders'
 import { getSettings, sendTemplate } from '@/lib/mail'
+import { env } from '@/lib/env'
 
 async function load(idOrCode: string) {
   const [row] = await selectOrders().where(orderWhere(idOrCode))
@@ -56,8 +57,8 @@ export const PATCH = handler(async (req, ctx) => {
   const s = await getSettings()
   if (me.role === 'admin' && s.notifyClient) {
     const vars = { nombre: row.userName, pedido: orderCode(row.number), estado: status, total: money(row.total), abonado: money(paid), saldo: money(row.total - paid), pago: row.method }
-    if (status !== row.status) await sendTemplate('status', row.userEmail, vars)
-    else if (paid !== row.paid) await sendTemplate('paid', row.userEmail, vars)
+    if (status !== row.status) await sendTemplate('status', row.userEmail, vars, env.appUrl, 'Ver mi pedido')
+    else if (paid !== row.paid) await sendTemplate('paid', row.userEmail, vars, env.appUrl, 'Ver mi pedido')
   }
   return Response.json({ order: (await hydrate([await load(row.id)]))[0] })
 })

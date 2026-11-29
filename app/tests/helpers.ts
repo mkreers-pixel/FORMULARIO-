@@ -18,7 +18,7 @@ import { POST as registerRoute } from '@/app/api/auth/register/route'
 import { POST as loginRoute } from '@/app/api/auth/login/route'
 
 export async function signup(name: string, email: string) {
-  const r = await registerRoute(post('/api/auth/register', { name, email, password: 'abcdef12', acceptTerms: true, newsletter: true }), ctx)
+  const r = await registerRoute(post('/api/auth/register', { name, email, password: 'abcdef12', acceptTerms: true, phone: '1155551234', newsletter: true }), ctx)
   return cookieOf(r)
 }
 export async function adminCookie() {

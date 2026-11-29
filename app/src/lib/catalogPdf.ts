@@ -124,6 +124,10 @@ export async function renderCatalogPdf(c: Catalog, imageUrls: Record<string, str
   const steps = ['Elegí tu forma, tu color y los extras que quieras.', 'Cargá tus talles (mirá la guía) y la fecha de entrega.', `Confirmá el pedido en la app: te escribimos por WhatsApp${c.whatsapp ? ` (+${c.whatsapp})` : ''}.`, `Pago por transferencia antes de hacer las uñas${c.alias ? ` · alias ${clean(c.alias)}` : ''}. Reservas con seña del ${c.senaPct}% (plazo ${c.plazoDias} días).`]
   for (const [i, s] of steps.entries()) { ensure(34); doc.text(`${i + 1}. ${clean(s)}`, M, doc.y, { width: W - 2 * M }).moveDown(0.4) }
 
+  const handle = (u: string) => { try { const p = new URL(u).pathname.split('/').filter(Boolean)[0] ?? ''; return p.startsWith('@') ? p : '@' + p } catch { return '' } }
+  const social = [c.instagram && `Instagram ${handle(c.instagram)}`, c.tiktok && `TikTok ${handle(c.tiktok)}`].filter(Boolean).join('  ·  ')
+  if (social) { ensure(30); doc.moveDown(0.6).fillColor('#d1578f').font('Helvetica-Bold').fontSize(11).text(`Seguinos: ${clean(social)}`, M, doc.y, { width: W - 2 * M }) }
+
   // Pie de página con número
   const range = doc.bufferedPageRange()
   for (let i = 1; i < range.count; i++) {

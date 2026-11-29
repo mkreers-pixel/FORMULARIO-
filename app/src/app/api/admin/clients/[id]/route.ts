@@ -13,5 +13,5 @@ export const GET = handler(async (req, ctx) => {
   const [u] = await db.select().from(users).where(and(eq(users.id, id), eq(users.role, 'client')))
   if (!u) throw new HttpError(404, 'Clienta no encontrada')
   const [os, boards] = await Promise.all([selectOrders().where(eq(orders.userId, id)), boardsWithCards(id)])
-  return Response.json({ client: { id: u.id, name: u.name, email: u.email, newsletterOptIn: u.newsletterOptIn, createdAt: u.createdAt }, orders: await hydrate(os), boards })
+  return Response.json({ client: { id: u.id, name: u.name, email: u.email, phone: u.phone, newsletterOptIn: u.newsletterOptIn, createdAt: u.createdAt }, orders: await hydrate(os), boards })
 })

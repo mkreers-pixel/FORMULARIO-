@@ -18,7 +18,7 @@ export async function buildCatalog(categoryId?: string) {
   groups.push({ id: null, name: 'Otros diseños', products: prods.filter((p) => !p.categoryId || !activeIds.has(p.categoryId)) })
   const visible = groups.filter((g) => g.products.length && (!categoryId || g.id === categoryId))
   return {
-    studio: s.studio, whatsapp: s.whatsapp, alias: s.alias, senaPct: s.senaPct, plazoDias: s.plazoDias,
+    studio: s.studio, whatsapp: s.whatsapp, alias: s.alias, instagram: s.instagram, tiktok: s.tiktok, senaPct: s.senaPct, plazoDias: s.plazoDias,
     tagline: landing.title, promo: landing.promoOn ? landing.promo : '',
     groups: visible,
     prices: prices.map((p) => ({ name: p.name, price: p.price, isBase: p.isBase })),

@@ -14,7 +14,7 @@ export const GET = handler(async () => {
     db.select().from(priceItems).where(eq(priceItems.active, true)).orderBy(asc(priceItems.sort)),
   ])
   return Response.json({
-    studio: { name: s.studio, whatsapp: s.whatsapp, alias: s.alias, senaPct: s.senaPct, plazoDias: s.plazoDias },
+    studio: { name: s.studio, whatsapp: s.whatsapp, alias: s.alias, senaPct: s.senaPct, plazoDias: s.plazoDias, instagram: s.instagram, tiktok: s.tiktok },
     landing, sizeGuide, categories: cats, products: prods, faqs: qs,
     prices: prices.map((p) => ({ id: p.id, key: p.key, name: p.name, price: p.price, isBase: p.isBase })),
   })

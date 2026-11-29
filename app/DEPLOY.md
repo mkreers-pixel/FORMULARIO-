@@ -10,6 +10,8 @@ Todo se hace desde páginas web, sin instalar nada. Tiempo estimado: 1 hora.
 3. Guardar la contraseña de la base en un lugar seguro.
 
 ## 2. Crear las tablas y la cuenta de Ameli (una sola vez)
+> Las actualizaciones posteriores de la base de datos se aplican solas en cada publicación de Vercel (el comando `vercel-build` corre las migraciones antes de compilar). En el registro del build tiene que aparecer *Migraciones aplicadas ✓*.
+
 Desde una computadora con Node 22 (o un Codespace de GitHub):
 ```
 cd app && npm install

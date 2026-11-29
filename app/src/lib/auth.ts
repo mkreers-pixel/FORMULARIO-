@@ -34,8 +34,8 @@ export async function getSessionUser(req: Request) {
   } catch { return null }
 }
 
-export type PublicUser = Pick<typeof users.$inferSelect, 'id' | 'name' | 'email' | 'role' | 'newsletterOptIn' | 'appearance'>
-export const publicUser = (u: typeof users.$inferSelect): PublicUser => ({ id: u.id, name: u.name, email: u.email, role: u.role, newsletterOptIn: u.newsletterOptIn, appearance: u.appearance })
+export type PublicUser = Pick<typeof users.$inferSelect, 'id' | 'name' | 'email' | 'role' | 'newsletterOptIn' | 'appearance' | 'phone'>
+export const publicUser = (u: typeof users.$inferSelect): PublicUser => ({ id: u.id, name: u.name, email: u.email, role: u.role, newsletterOptIn: u.newsletterOptIn, appearance: u.appearance, phone: u.phone })
 
 /** Token firmado para el link "darme de baja de las novedades" de cada email. */
 export async function unsubscribeToken(userId: string) {

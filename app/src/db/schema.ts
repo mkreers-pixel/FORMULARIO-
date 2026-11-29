@@ -14,6 +14,7 @@ export const users = pgTable('users', {
   name: text('name').notNull(),
   email: text('email').notNull().unique(),
   passwordHash: text('password_hash').notNull(),
+  phone: text('phone'), // WhatsApp de la clienta, solo dígitos con código de país (ej: 5491155551234)
   role: text('role').$type<'client' | 'admin'>().notNull().default('client'),
   newsletterOptIn: boolean('newsletter_opt_in').notNull().default(false),
   appearance: jsonb('appearance').$type<Appearance>().notNull().default({}),
@@ -43,6 +44,10 @@ export const settings = pgTable('settings', {
   notifySupport: boolean('notify_support').notNull().default(true),
   notifyClient: boolean('notify_client').notNull().default(true),
   aiDailyLimit: integer('ai_daily_limit').notNull().default(5), // diseños con IA por clienta por día
+  instagram: text('instagram').notNull().default('https://www.instagram.com/lucidtouch.presson'),
+  tiktok: text('tiktok').notNull().default('https://www.tiktok.com/@lucidtouch.presson'),
+  // Mensaje de WhatsApp para avisarle a la clienta que su pedido está listo. Variables: {nombre} {pedido} {saldo} {total} {alias} {entrega}
+  waReadyMsg: text('wa_ready_msg').notNull().default('Hola {nombre}! 💅 Tu pedido {pedido} ya está listo ✨\n\nPara coordinar:\n• Saldo a abonar: {saldo}\n• Transferencia al alias: {alias}\n• Entrega: {entrega}\n\n¿Te lo mando o lo retirás? Avisame cómo te queda mejor 🎀'),
 })
 
 // Lista de precios: el ítem base (set liso) + extras

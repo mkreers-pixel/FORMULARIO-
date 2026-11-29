@@ -51,7 +51,7 @@ describe('plantillas de email', () => {
     expect(list.templates.map((t: { key: string }) => t.key)).toContain('welcome')
     expect(list.variables).toContain('nombre')
     expect((await template.PUT(post('/x', { subject: 'Hola {nombre} 💖', body: 'Bienvenida a {estudio}' }, admin, 'PUT'), { params: Promise.resolve({ key: 'welcome' }) })).status).toBe(200)
-    await register.POST(post('/x', { name: 'Ana', email: 'ana@x.com', password: 'abcdef12', acceptTerms: true }), ctx)
+    await register.POST(post('/x', { name: 'Ana', email: 'ana@x.com', password: 'abcdef12', acceptTerms: true, phone: '1155551234' }), ctx)
     expect((await mails()).find((m) => m.toEmail === 'ana@x.com')).toMatchObject({ subject: 'Hola Ana 💖', body: 'Bienvenida a Lucid Touch' })
     await template.DELETE(post('/x', {}, admin, 'DELETE'), { params: Promise.resolve({ key: 'welcome' }) })
     expect((await json(await templates.GET(get('/x', admin), ctx))).templates.find((t: { key: string }) => t.key === 'welcome').edited).toBe(false)
@@ -69,7 +69,7 @@ describe('plantillas de email', () => {
 
 describe('novedades', () => {
   it('segmenta clientas y respeta a quienes no aceptaron novedades', async () => {
-    await register.POST(post('/x', { name: 'Nora', email: 'nora@x.com', password: 'abcdef12', acceptTerms: true, newsletter: false }), ctx)
+    await register.POST(post('/x', { name: 'Nora', email: 'nora@x.com', password: 'abcdef12', acceptTerms: true, phone: '1155551234', newsletter: false }), ctx)
     await sql`insert into price_items (key,name,price,is_base,sort) values ('x','y',1,false,9) on conflict do nothing`
     await orders.POST(post('/x', { shape: 'coffin', color: '#f6b8d1', extras: [], sizes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 0], method: 'Transferencia' }, sofi), ctx)
     const all = await json(await recipients.GET(get('/x', admin), ctx))
@@ -80,7 +80,7 @@ describe('novedades', () => {
     expect((await json(await recipients.GET(get('/api/x?segment=no_orders', admin), ctx))).recipients.map((r: { name: string }) => r.name)).toEqual(['Cami'])
   })
   it('envía solo a las elegidas que aceptan, con su nombre, banner y link de baja', async () => {
-    const nora = await register.POST(post('/x', { name: 'Nora', email: 'nora@x.com', password: 'abcdef12', acceptTerms: true, newsletter: false }), ctx)
+    const nora = await register.POST(post('/x', { name: 'Nora', email: 'nora@x.com', password: 'abcdef12', acceptTerms: true, phone: '1155551234', newsletter: false }), ctx)
     const ids = Object.fromEntries((await db.select().from(users)).map((u) => [u.name, u.id]))
     const banner = (await upload(admin)).url
     const r = await campaigns.POST(post('/x', { subject: 'Nueva colección ✨', body: 'Hola {nombre}! Llegaron diseños nuevos.', imageUrl: banner, recipientIds: [ids.Sofi, ids.Nora] }, admin), ctx)

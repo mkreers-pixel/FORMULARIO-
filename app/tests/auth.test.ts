@@ -13,7 +13,7 @@ import { POST as reset } from '@/app/api/auth/reset/route'
 import { POST as changePassword } from '@/app/api/auth/password/route'
 import { POST as logout } from '@/app/api/auth/logout/route'
 
-const ok = { name: 'Sofi', email: 'Sofi@Demo.com', password: 'abcdef12', acceptTerms: true, newsletter: true }
+const ok = { name: 'Sofi', email: 'Sofi@Demo.com', password: 'abcdef12', acceptTerms: true, phone: '1155551234', newsletter: true }
 const mails = () => db.select().from(emailLogs).orderBy(desc(emailLogs.createdAt))
 
 beforeAll(async () => {

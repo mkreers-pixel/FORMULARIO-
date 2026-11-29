@@ -15,6 +15,13 @@
       "when": 1795913376209,
       "tag": "0001_rapid_gwen_stacy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795930831209,
+      "tag": "0002_jazzy_viper",
+      "breakpoints": true
     }
   ]
 }

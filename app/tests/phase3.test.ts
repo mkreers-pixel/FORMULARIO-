@@ -20,6 +20,7 @@ import * as cards from '@/app/api/boards/[id]/cards/route'
 import * as register from '@/app/api/auth/register/route'
 import * as orders from '@/app/api/orders/route'
 import { unsubscribeToken } from '@/lib/auth'
+import { resetModelCache } from '@/lib/gemini'
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64')
 const json = (r: Response) => r.json()
@@ -42,7 +43,7 @@ beforeEach(async () => {
   await sql`insert into price_items (key,name,price,is_base,sort) values ('base','Base lisa',12000,true,0),('french','French',3000,false,1),('stones','Piedritas',2000,false,2)`
   admin = await adminCookie(); sofi = await signup('Sofi', 'sofi@x.com'); cami = await signup('Cami', 'cami@x.com')
 })
-afterEach(() => { vi.unstubAllGlobals(); delete process.env.GEMINI_API_KEY })
+afterEach(() => { vi.unstubAllGlobals(); delete process.env.GEMINI_API_KEY; delete process.env.GEMINI_TEXT_MODEL; resetModelCache() })
 
 describe('plantillas de email', () => {
   it('lista, edita, usa la plantilla editada y restaura la original', async () => {
@@ -103,9 +104,13 @@ describe('novedades', () => {
 })
 
 describe('IA (Gemini)', () => {
+  const MODELS = { models: ['gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-3.8-flash-lite', 'gemini-2.5-flash-image', 'gemini-3.1-flash-image', 'embedding-001'].map((n) => ({ name: 'models/' + n, supportedGenerationMethods: n.startsWith('embedding') ? ['embedContent'] : ['generateContent'] })) }
+  // La app primero consulta la lista de modelos; esa llamada se responde aparte y no cuenta como llamada a la IA
   const gemini = (impl: (url: string, init: RequestInit) => Response) => {
-    const f = vi.fn(async (url: string | URL, init: RequestInit) => impl(String(url), init))
-    vi.stubGlobal('fetch', f); return f
+    const f = vi.fn(async (url: string | URL, init: RequestInit) => (String(url).includes('/models?') ? new Response(JSON.stringify(MODELS)) : impl(String(url), init)))
+    vi.stubGlobal('fetch', f)
+    const gen = () => f.mock.calls.filter((c) => !String(c[0]).includes('/models?'))
+    return Object.assign(f, { gen })
   }
   const analysisJson = { shape: 'coffin', color: '#c9c6f5', extras: ['french', 'stones', 'inventado'], complexity: 'media', notes: 'French lila con piedritas' }
   const ok = (parts: unknown[]) => new Response(JSON.stringify({ candidates: [{ content: { parts } }] }))
@@ -119,8 +124,8 @@ describe('IA (Gemini)', () => {
     const d = await json(r)
     expect(d.analysis).toMatchObject({ shape: 'coffin', extras: ['french', 'stones'], complexity: 'media' })
     expect(d.estimate.total).toBe(17000)
-    const [calledUrl, init] = f.mock.calls[0] as [string, RequestInit]
-    expect(calledUrl).toContain('gemini-2.5-flash:generateContent')
+    const [calledUrl, init] = f.gen()[0] as unknown as [string, RequestInit]
+    expect(calledUrl).toContain('gemini-3.8-flash:generateContent') // elige el modelo de texto más nuevo, sin -lite ni -image
     expect((init.headers as Record<string, string>)['x-goog-api-key']).toBe('k')
     expect(String(init.body)).toContain('french: French')
   })
@@ -135,10 +140,10 @@ describe('IA (Gemini)', () => {
     const d = await json(r)
     expect(d.imageUrl).toMatch(/^\/api\/uploads\//)
     expect(d.remaining).toBe(4)
-    const body = String((f.mock.calls[0] as [string, RequestInit])[1].body)
+    const body = String((f.gen()[0] as unknown as [string, RequestInit])[1].body)
     expect(body).toContain('moños 3D chiquitos')
     expect(body).toContain('almendra rosa pastel')
-    expect((f.mock.calls[0] as unknown as [string])[0]).toContain('gemini-2.5-flash-image')
+    expect((f.gen()[0] as unknown as [string])[0]).toContain('gemini-3.1-flash-image:generateContent')
   })
   it('respeta el límite diario y lo devuelve si la IA falla', async () => {
     process.env.GEMINI_API_KEY = 'k'
@@ -161,7 +166,7 @@ describe('IA (Gemini)', () => {
     const camis = (await upload(cami)).url
     expect((await design(post('/x', { prompt: 'algo lindo', referenceUrls: [camis] }, sofi), ctx)).status).toBe(400)
     expect((await analyze(post('/x', { imageUrl: camis }, sofi), ctx)).status).toBe(400)
-    expect(f).not.toHaveBeenCalled()
+    expect(f.gen()).toHaveLength(0)
   })
   it('si la IA no devuelve imagen, responde un error claro', async () => {
     process.env.GEMINI_API_KEY = 'k'
@@ -169,5 +174,17 @@ describe('IA (Gemini)', () => {
     const r = await design(post('/x', { prompt: 'algo lindo' }, sofi), ctx)
     expect(r.status).toBe(502)
     expect((await json(r)).error).toContain('otro texto')
+  })
+  it('si el modelo da 404 vuelve a elegir y reintenta; con la variable de entorno usa ese modelo', async () => {
+    process.env.GEMINI_API_KEY = 'k'
+    let n = 0
+    const f = gemini((url) => (url.includes('gemini-3.8-flash:') && n++ === 0 ? new Response('not found', { status: 404 }) : ok([{ text: JSON.stringify(analysisJson) }])))
+    const { url } = await upload(sofi)
+    expect((await analyze(post('/x', { imageUrl: url }, sofi), ctx)).status).toBe(200)
+    expect(f.gen()).toHaveLength(2)
+    resetModelCache(); process.env.GEMINI_TEXT_MODEL = 'mi-modelo-fijo'
+    const g = gemini(() => ok([{ text: JSON.stringify(analysisJson) }]))
+    await analyze(post('/x', { imageUrl: url }, sofi), ctx)
+    expect((g.gen()[0] as unknown as [string])[0]).toContain('mi-modelo-fijo:generateContent')
   })
 })

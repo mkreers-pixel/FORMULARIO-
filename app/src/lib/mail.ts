@@ -1,3 +1,4 @@
+import nodemailer, { type Transporter } from 'nodemailer'
 import { eq } from 'drizzle-orm'
 import { db, settings, emailTemplates, emailLogs } from '@/db'
 import { env } from './env'
@@ -38,17 +39,36 @@ function html(m: MailInput, studio: string) {
   return `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;border:2px solid #f4a8c7;border-radius:14px;padding:18px;color:#5b4a55"><h2 style="margin:0 0 10px">✦ ${esc(studio)}</h2><b>${esc(m.subject)}</b>${img}<p>${esc(m.body).replace(/\n/g, '<br>')}</p>${btn}${m.footer ? `<p style="font-size:11px;color:#999"><a href="${esc(m.footer.url)}" style="color:#999">${esc(m.footer.label)}</a></p>` : ''}</div>`
 }
 
-/** Envía un email (Resend) o, sin API key, solo lo registra. Nunca lanza: el fallo de un email no debe romper la operación. */
+let transport: Transporter | null = null
+export const resetMailTransport = () => { transport = null }
+function smtp(): Transporter | null {
+  if (!env.smtpHost) return null
+  return (transport ??= nodemailer.createTransport({
+    host: env.smtpHost, port: env.smtpPort, secure: env.smtpPort === 465,
+    auth: { user: env.smtpUser, pass: env.smtpPass },
+    // Tiempos cortos: si el servidor de correo no responde, el pedido no se queda colgado
+    connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 20_000,
+  }))
+}
+
+/** Envía un email por SMTP (Gmail, etc.) o por Resend; sin ninguno configurado, solo lo registra. Nunca lanza: el fallo de un email no debe romper la operación. */
 export async function sendMail(m: MailInput) {
   const s = await getSettings()
   let status: 'sent' | 'logged' | 'failed' = 'logged'
   let error: string | null = null
-  if (env.resendKey) {
+  const headers = m.footer ? { 'List-Unsubscribe': `<${m.footer.url}>` } : undefined // mejora la entrega de las novedades
+  const text = m.body + (m.footer ? `\n\n${m.footer.label}: ${m.footer.url}` : '')
+  const t = smtp()
+  if (t) {
+    try { await t.sendMail({ from: env.mailFrom, to: m.to, subject: m.subject, html: html(m, s.studio), text, headers }); status = 'sent' }
+    catch (e) { status = 'failed'; error = String(e).slice(0, 300) }
+  } else if (env.resendKey) {
     try {
       const r = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${env.resendKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: env.mailFrom, to: [m.to], subject: m.subject, html: html(m, s.studio), text: m.body + (m.footer ? `\n\n${m.footer.label}: ${m.footer.url}` : '') }),
+        body: JSON.stringify({ from: env.mailFrom, to: [m.to], subject: m.subject, html: html(m, s.studio), text, headers }),
+        signal: AbortSignal.timeout(15_000),
       })
       if (r.ok) status = 'sent'
       else { status = 'failed'; error = `${r.status} ${(await r.text()).slice(0, 300)}` }

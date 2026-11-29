@@ -19,7 +19,14 @@ DATABASE_URL="<link DIRECTO>" AUTH_SECRET="cualquier-texto-de-32-letras-o-mas" \
 ```
 Después Ameli entra con ese email y esa clave, y la cambia desde **Ajustes**. (Con `-- --demo` se cargan productos de ejemplo.)
 
-## 3. Emails (Resend)
+## 3. Emails
+**Opción A: con una cuenta de Gmail (la más simple, no necesita dominio).**
+1. En la cuenta de Google que va a enviar los emails, activá la **verificación en dos pasos** (myaccount.google.com/security).
+2. Entrá a **myaccount.google.com/apppasswords** y creá una *contraseña de aplicación* (nombre: "Lucid Touch"). Copiá las 16 letras.
+3. En Vercel cargá: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER=tu-email@gmail.com`, `SMTP_PASS=<las 16 letras>` (tipo Secret) y, si querés, `MAIL_FROM=Lucid Touch <tu-email@gmail.com>`. Después, *Redeploy*.
+- Límites: Gmail permite unos 500 emails por día y los emails salen con tu dirección de Gmail. Para novedades a muchas clientas conviene la opción B.
+
+**Opción B: Resend (más profesional).**
 1. Crear cuenta en **resend.com** y **verificar un dominio** (sin dominio solo se puede enviar a tu propio email).
 2. Crear una *API key* y definir `MAIL_FROM`, por ejemplo `Lucid Touch <hola@tudominio.com>`.
 

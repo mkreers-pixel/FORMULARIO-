@@ -1,4 +1,6 @@
-import { pgTable, text, integer, boolean, timestamp, jsonb, uuid } from 'drizzle-orm/pg-core'
+import { pgTable, text, integer, boolean, timestamp, jsonb, uuid, customType } from 'drizzle-orm/pg-core'
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => 'bytea' })
 
 const id = () => uuid('id').primaryKey().defaultRandom()
 const createdAt = () => timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
@@ -40,6 +42,7 @@ export const settings = pgTable('settings', {
   notifyOrder: boolean('notify_order').notNull().default(true),
   notifySupport: boolean('notify_support').notNull().default(true),
   notifyClient: boolean('notify_client').notNull().default(true),
+  aiDailyLimit: integer('ai_daily_limit').notNull().default(5), // diseños con IA por clienta por día
 })
 
 // Lista de precios: el ítem base (set liso) + extras
@@ -175,5 +178,23 @@ export const supportTickets = pgTable('support_tickets', {
   userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
   message: text('message').notNull(),
   resolved: boolean('resolved').notNull().default(false),
+  createdAt: createdAt(),
+})
+
+// Imágenes subidas (se guardan en la base para no depender de otro servicio; se sirven en /api/uploads/:id)
+export const uploads = pgTable('uploads', {
+  id: id(),
+  userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
+  contentType: text('content_type').notNull(),
+  size: integer('size').notNull(),
+  data: bytea('data').notNull(),
+  createdAt: createdAt(),
+})
+
+// Registro de usos de la IA para limitar el gasto por clienta
+export const aiUsage = pgTable('ai_usage', {
+  id: id(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  kind: text('kind').$type<'design' | 'analyze'>().notNull(),
   createdAt: createdAt(),
 })

@@ -6,8 +6,8 @@ import { HttpError } from './http'
 
 const name = (n: number) => z.string().trim().min(1).max(n)
 const money = z.number().int().min(0).max(10_000_000)
-// Solo http(s): z.url() también aceptaría javascript: u otros esquemas peligrosos
-const url = z.url().max(2000).refine((u) => /^https?:\/\//i.test(u), 'Debe ser un link http(s)')
+import { imageUrlSchema } from './uploads'
+const url = imageUrlSchema
 
 export const categoriesCrud = crud({
   table: categories,

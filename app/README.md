@@ -17,5 +17,5 @@ Con `RESEND_API_KEY` se envían por Resend. Sin la key solo se guardan en la tab
 ## Estado
 - [x] Fase 1: base de datos, registro, login, sesión, recuperar y cambiar contraseña, emails y avisos a la admin
 - [x] Fase 2: precios, categorías, productos, preguntas frecuentes, guía de talles, inicio editable, ajustes, pedidos (estados, pagos, historial, emails) y catálogo PDF tipo revista (`GET /api/catalog.pdf`)
-- [ ] Fase 3: tableros de inspo, imágenes, IA (Gemini), plantillas y novedades por email
+- [x] Fase 3: subida de imágenes, tableros de inspo, clientas e inspos para la admin, soporte, IA con Gemini (analizar diseño + precio, generar diseño, límite diario), plantillas de email editables y novedades con baja
 - [ ] Fase 4: métricas, conectar el frontend, despliegue

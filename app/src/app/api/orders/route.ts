@@ -3,6 +3,7 @@ import { desc, eq, and, type SQL } from 'drizzle-orm'
 import { db, orders, orderLines, orderEvents } from '@/db'
 import { handler, body, requireUser } from '@/lib/http'
 import { SHAPES, METHODS } from '@/lib/content'
+import { imageUrlSchema, assertImageAllowed } from '@/lib/uploads'
 import { hydrate, priceOrder, selectOrders, orderLink, orderCode, money, STATUSES } from '@/lib/orders'
 import { sendTemplate, notifyAdmin } from '@/lib/mail'
 
@@ -15,14 +16,16 @@ const schema = z.object({
   note: z.string().max(500).default(''),
   dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
   productId: z.uuid().nullable().optional(),
+  referenceImageUrl: imageUrlSchema.nullable().optional(), // foto del diseño que quiere
 })
 
 export const POST = handler(async (req) => {
   const me = await requireUser(req)
   const d = await body(req, schema)
   const priced = await priceOrder(d.extras, d.productId)
+  if (d.referenceImageUrl) await assertImageAllowed(d.referenceImageUrl, me.id)
   const order = await db.transaction(async (tx) => {
-    const [o] = await tx.insert(orders).values({ userId: me.id, shape: d.shape, color: d.color, extras: [...new Set(d.extras)], sizes: d.sizes, method: d.method, note: d.note, dueDate: d.dueDate ?? null, total: priced.total, productName: priced.productName }).returning()
+    const [o] = await tx.insert(orders).values({ userId: me.id, shape: d.shape, color: d.color, extras: [...new Set(d.extras)], sizes: d.sizes, method: d.method, note: d.note, dueDate: d.dueDate ?? null, total: priced.total, productName: priced.productName, referenceImageUrl: d.referenceImageUrl ?? null }).returning()
     await tx.insert(orderLines).values(priced.lines.map((l) => ({ ...l, orderId: o.id })))
     await tx.insert(orderEvents).values({ orderId: o.id, status: 'Nuevo' })
     return o

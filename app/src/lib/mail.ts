@@ -12,6 +12,7 @@ export const DEFAULT_TEMPLATES: Record<string, { name: string; subject: string; 
   support: { name: 'Consulta recibida', subject: 'Recibimos tu consulta', body: 'Hola {nombre}, te respondemos a la brevedad por email o WhatsApp.' },
 }
 
+export const TEMPLATE_VARS = ['nombre', 'pedido', 'estado', 'total', 'abonado', 'saldo', 'pago', 'estudio']
 export const fill = (t: string, vars: Record<string, string>) => t.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m)
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
 
@@ -28,12 +29,13 @@ export async function getTemplate(key: string) {
   return { subject: row?.subject ?? base.subject, body: row?.body ?? base.body }
 }
 
-type MailInput = { to: string; subject: string; body: string; link?: string; linkLabel?: string; imageUrl?: string; campaignId?: string }
+type MailInput = { to: string; subject: string; body: string; link?: string; linkLabel?: string; imageUrl?: string; campaignId?: string; footer?: { label: string; url: string } }
+const abs = (u: string) => (u.startsWith('/') ? env.appUrl + u : u)
 
 function html(m: MailInput, studio: string) {
-  const img = m.imageUrl ? `<img src="${esc(m.imageUrl)}" alt="" style="width:100%;border-radius:12px;margin:12px 0">` : ''
+  const img = m.imageUrl ? `<img src="${esc(abs(m.imageUrl))}" alt="" style="width:100%;border-radius:12px;margin:12px 0">` : ''
   const btn = m.link ? `<p><a href="${esc(m.link)}" style="background:#f4a8c7;color:#fff;padding:10px 18px;border-radius:99px;text-decoration:none;font-weight:bold">${esc(m.linkLabel ?? 'Ver en la app')}</a></p>` : ''
-  return `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;border:2px solid #f4a8c7;border-radius:14px;padding:18px;color:#5b4a55"><h2 style="margin:0 0 10px">✦ ${esc(studio)}</h2><b>${esc(m.subject)}</b>${img}<p>${esc(m.body).replace(/\n/g, '<br>')}</p>${btn}</div>`
+  return `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;border:2px solid #f4a8c7;border-radius:14px;padding:18px;color:#5b4a55"><h2 style="margin:0 0 10px">✦ ${esc(studio)}</h2><b>${esc(m.subject)}</b>${img}<p>${esc(m.body).replace(/\n/g, '<br>')}</p>${btn}${m.footer ? `<p style="font-size:11px;color:#999"><a href="${esc(m.footer.url)}" style="color:#999">${esc(m.footer.label)}</a></p>` : ''}</div>`
 }
 
 /** Envía un email (Resend) o, sin API key, solo lo registra. Nunca lanza: el fallo de un email no debe romper la operación. */
@@ -46,7 +48,7 @@ export async function sendMail(m: MailInput) {
       const r = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${env.resendKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: env.mailFrom, to: [m.to], subject: m.subject, html: html(m, s.studio), text: m.body }),
+        body: JSON.stringify({ from: env.mailFrom, to: [m.to], subject: m.subject, html: html(m, s.studio), text: m.body + (m.footer ? `\n\n${m.footer.label}: ${m.footer.url}` : '') }),
       })
       if (r.ok) status = 'sent'
       else { status = 'failed'; error = `${r.status} ${(await r.text()).slice(0, 300)}` }

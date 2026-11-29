@@ -36,3 +36,11 @@ export async function getSessionUser(req: Request) {
 
 export type PublicUser = Pick<typeof users.$inferSelect, 'id' | 'name' | 'email' | 'role' | 'newsletterOptIn' | 'appearance'>
 export const publicUser = (u: typeof users.$inferSelect): PublicUser => ({ id: u.id, name: u.name, email: u.email, role: u.role, newsletterOptIn: u.newsletterOptIn, appearance: u.appearance })
+
+/** Token firmado para el link "darme de baja de las novedades" de cada email. */
+export async function unsubscribeToken(userId: string) {
+  return new SignJWT({ purpose: 'unsub' }).setProtectedHeader({ alg: 'HS256' }).setSubject(userId).setExpirationTime('400d').sign(key())
+}
+export async function verifyUnsubscribeToken(token: string) {
+  try { const { payload } = await jwtVerify(token, key()); return payload.purpose === 'unsub' ? payload.sub ?? null : null } catch { return null }
+}

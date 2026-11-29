@@ -1,5 +1,8 @@
 import PDFDocument from 'pdfkit'
+import { eq } from 'drizzle-orm'
+import { db, uploads } from '@/db'
 import { money } from './orders'
+import { uploadId } from './uploads'
 import type { Catalog } from './catalog'
 
 const PINK = '#f4a8c7', LILAC = '#c9c6f5', INK = '#5b4a55', PALE = '#ffeaf3'
@@ -9,6 +12,8 @@ const clean = (s: string) => s.replace(/[^ -ɏ‐-‧€\n]/g, '').replace(/[ \t
 function privateHost(h: string) { return /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.|\[?::1)/.test(h) }
 async function fetchImage(url: string | null): Promise<Buffer | null> {
   if (!url) return null
+  const local = uploadId(url)
+  if (local) { const [u] = await db.select().from(uploads).where(eq(uploads.id, local)); return u && /jpeg|png/.test(u.contentType) ? u.data : null }
   try {
     const u = new URL(url)
     if (!/^https?:$/.test(u.protocol) || privateHost(u.hostname)) return null

@@ -42,7 +42,7 @@ export async function hydrate(rows: (OrderRow & { userName?: string; userEmail?:
   return rows.map((o) => ({
     id: o.id, code: orderCode(o.number), number: o.number, userId: o.userId, userName: o.userName, userEmail: o.userEmail,
     shape: o.shape, color: o.color, extras: o.extras, sizes: o.sizes, method: o.method, note: o.note, dueDate: o.dueDate,
-    status: o.status, total: o.total, paid: o.paid, balance: o.total - o.paid, productName: o.productName,
+    status: o.status, total: o.total, paid: o.paid, balance: o.total - o.paid, productName: o.productName, referenceImageUrl: o.referenceImageUrl,
     createdAt: o.createdAt, updatedAt: o.updatedAt,
     lines: lines.filter((l) => l.orderId === o.id).map((l) => ({ name: l.name, price: l.price })),
     events: events.filter((e) => e.orderId === o.id).map((e) => ({ status: e.status, at: e.createdAt })),
